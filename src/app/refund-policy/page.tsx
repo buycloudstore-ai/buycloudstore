@@ -21,14 +21,14 @@ export default function RefundPolicyPage() {
         <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-white/[0.03] text-xs uppercase tracking-wide text-ink-muted">
+              <tr className="border-b border-line bg-ivory text-xs uppercase tracking-wide text-ink-muted">
                 <th className="px-5 py-3 font-semibold">Condition</th>
                 <th className="px-5 py-3 font-semibold">Refund Status</th>
               </tr>
             </thead>
             <tbody>
               {refundPolicy.eligibility.map((row) => (
-                <tr key={row.condition} className="border-b border-line last:border-0 odd:bg-white/[0.015]">
+                <tr key={row.condition} className="border-b border-line bg-white last:border-0 odd:bg-ivory/40">
                   <td className="px-5 py-3 text-ink-muted">{row.condition}</td>
                   <td className="px-5 py-3">
                     <span className={row.eligible ? "badge-success" : "badge-danger"}>

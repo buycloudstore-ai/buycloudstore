@@ -101,7 +101,7 @@ export function SearchBox({ className }: { className?: string }) {
           role="combobox"
           aria-expanded={open && results.length > 0}
           aria-controls="search-results"
-          className="w-full rounded-xl border border-line bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-ink placeholder:text-ink-muted/70 outline-none transition-all duration-200 focus:border-emerald/50 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgb(0_184_135_/_0.15)]"
+          className="w-full rounded-xl border border-ink/10 bg-white py-2.5 pl-10 pr-9 text-sm text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.03)] outline-none placeholder:text-ink-tertiary transition-all duration-200 focus:border-emerald/50 focus:shadow-[0_0_0_3px_rgb(15_143_112_/_0.15)]"
         />
         {query && (
           <button
@@ -143,7 +143,7 @@ export function SearchBox({ className }: { className?: string }) {
                 onMouseEnter={() => setActiveIndex(i)}
                 className={cn(
                   "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
-                  i === activeIndex ? "bg-emerald/15" : "hover:bg-white/[0.05]"
+                  i === activeIndex ? "bg-emerald/10" : "hover:bg-ink/[0.04]"
                 )}
               >
                 <IconTile icon={getProviderIcon(r.providerSlug)} index={r._providerIndex} size="sm" />

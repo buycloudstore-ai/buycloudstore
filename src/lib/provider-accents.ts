@@ -14,5 +14,5 @@ export const providerAccents: Record<string, string> = {
 };
 
 export function getProviderAccent(slug: string): string {
-  return providerAccents[slug] ?? "#00b887";
+  return providerAccents[slug] ?? "#0f8f70";
 }

@@ -15,7 +15,7 @@ export default function TermsOfServicePage() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Terms of Service" }]} />
       <div className="mx-auto mt-6 max-w-2xl">
         <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Terms of Service</h1>
-        <div className="prose prose-invert mt-6 max-w-none prose-p:leading-relaxed prose-p:text-ink-muted prose-strong:text-ink prose-a:text-emerald">
+        <div className="prose mt-6 max-w-none prose-p:leading-relaxed prose-p:text-ink-muted prose-strong:text-ink prose-a:text-emerald">
           <p>
             By purchasing from BuyCloudStore, you agree to our{" "}
             <Link href="/refund-policy">Refund Policy</Link>, which covers refund eligibility, delivery timelines, and how to request support.

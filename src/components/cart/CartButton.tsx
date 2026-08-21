@@ -11,11 +11,11 @@ export function CartButton({ className }: { className?: string }) {
     <Link
       href="/cart"
       aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
-      className={cn("relative flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink", className)}
+      className={cn("relative flex h-10 w-10 items-center justify-center rounded-lg text-forest transition-colors hover:bg-ink/[0.05]", className)}
     >
       <ShoppingCart className="h-5 w-5" />
       {isHydrated && count > 0 && (
-        <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald px-1 text-[10px] font-bold text-obsidian ring-2 ring-obsidian">
+        <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald px-1 text-[10px] font-bold text-white ring-2 ring-warm">
           {count > 99 ? "99+" : count}
         </span>
       )}

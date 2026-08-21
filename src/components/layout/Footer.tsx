@@ -35,21 +35,21 @@ export function Footer() {
   const cloudAccountsLinks = providers.map((p) => ({ label: navLabels[p.slug] ?? p.name, href: p.route }));
 
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-line bg-obsidian">
+    <footer className="surface-deep relative mt-24 overflow-hidden border-t border-gold/15">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
         aria-hidden
       />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(700px circle at 8% 0%, rgb(0 184 135 / 0.08), transparent 55%)" }}
+        style={{ background: "radial-gradient(700px circle at 8% 0%, rgb(15 143 112 / 0.14), transparent 55%)" }}
         aria-hidden
       />
       <div className="container-page relative py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald to-charcoal text-obsidian shadow-sm">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-white shadow-sm ring-1 ring-gold/40">
                 <Cloud className="h-5 w-5" />
               </span>
               <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
@@ -90,7 +90,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-muted/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {SITE.name}. All rights reserved.
           </p>

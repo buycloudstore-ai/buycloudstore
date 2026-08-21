@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />
       <div className="mx-auto mt-6 max-w-2xl">
         <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Privacy Policy</h1>
-        <div className="prose prose-invert mt-6 max-w-none prose-p:leading-relaxed prose-p:text-ink-muted prose-strong:text-ink">
+        <div className="prose mt-6 max-w-none prose-p:leading-relaxed prose-p:text-ink-muted prose-strong:text-ink">
           <p>
             As stated in our Refund Policy, all transactions are processed through secure, encrypted payment channels, and your personal information is never shared with any third party.
           </p>

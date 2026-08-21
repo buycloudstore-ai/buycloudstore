@@ -48,7 +48,7 @@ export default function SearchPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Try “AWS”, “credit”, or “Azure”…"
           autoFocus
-          className="w-full rounded-xl border border-line bg-white/[0.04] py-3 pl-11 pr-4 text-sm text-ink placeholder:text-ink-muted/70 outline-none transition-all focus:border-emerald/50 focus:shadow-[0_0_0_3px_rgb(16_185_129_/_0.15)]"
+          className="w-full rounded-xl border border-ink/10 bg-white py-3 pl-11 pr-4 text-sm text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.03)] outline-none placeholder:text-ink-tertiary transition-all focus:border-emerald/50 focus:shadow-[0_0_0_3px_rgb(15_143_112_/_0.15)]"
         />
       </div>
 

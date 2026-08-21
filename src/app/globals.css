@@ -2,54 +2,68 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  /* BuyCloudStore premium palette v2 — Deep Obsidian + Dark Charcoal +
-     Deep Emerald + Premium Teal + Champagne Gold + Soft Ivory. No purple,
-     no bright/cyan blue. Gold is the rare, deliberate "premium highlight"
-     — it appears only on the handful of moments meant to read as premium
-     (hero eyebrow, card-premium borders, CTA glow, the highest-priced
-     variant in a pricing group), never as a workhorse color. Backgrounds
-     step through a 4-stop depth ladder (obsidian → charcoal → surface →
-     elevated) instead of ad-hoc near-black hex values, so section
-     transitions read as one continuous, deliberately layered environment. */
-  --color-obsidian: #070a0d;
-  --color-charcoal: #0d1216;
-  --color-surface: #11181d;
-  --color-elevated: #151f24;
-  --color-emerald: #00b887;
-  --color-teal: #19d3ae;
-  --color-gold: #d6b36a;
-  --color-gold-light: #f0d99a;
-  --color-ink: #f5f3ea;
-  --color-ink-muted: #a7b0b5;
-  --color-ink-tertiary: #737e84;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-emerald: rgb(0 184 135 / 0.22);
-  --color-line-gold: rgb(214 179 106 / 0.25);
-  --color-success: #18c58f;
-  --color-warning: #e8b85c;
-  --color-error: #e05d5d;
+  /* BuyCloudStore v3 — premium EDITORIAL/LIGHT identity. The page is light
+     by default (warm ivory, white, soft sage) with a small number of
+     deliberate deep-green sections for contrast and rhythm. This is a
+     genuine inversion from the old dark-mode system, not a recolor of it.
 
-  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 10px 24px -12px rgb(0 0 0 / 0.6);
-  --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -16px rgb(0 0 0 / 0.75),
-    0 0 0 1px rgb(0 184 135 / 0.18), 0 16px 40px -12px rgb(0 184 135 / 0.22);
-  --shadow-elevated: 0 32px 80px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06) inset;
-  --shadow-glow-emerald: 0 0 0 1px rgb(0 184 135 / 0.35), 0 8px 32px -6px rgb(0 184 135 / 0.5);
-  --shadow-glow-teal: 0 0 0 1px rgb(25 211 174 / 0.3), 0 8px 28px -6px rgb(25 211 174 / 0.4);
-  --shadow-glow-gold: 0 0 0 1px rgb(214 179 106 / 0.3), 0 8px 24px -6px rgb(214 179 106 / 0.35);
+     --color-ink / --color-ink-muted / --color-ink-tertiary / --color-surface
+     / --color-elevated / --color-line are *scoped* tokens: their :root
+     values below are the light-section defaults, and .surface-deep /
+     .surface-forest (below, in @layer components) redefine them locally so
+     every component that already references these tokens (cards, borders,
+     badges, buttons) automatically renders correctly in a dark section
+     without per-component overrides. */
+  --color-ivory: #f4f1e8;
+  --color-warm: #fbfaf5;
+  --color-sage: #e9f0ea;
+  --color-white: #ffffff;
+  --color-deep: #0e2420;
+  --color-forest: #123a32;
+  --color-emerald: #0f8f70;
+  --color-teal: #1ca58c;
+  --color-gold: #c7a45a;
+  --color-gold-light: #e4cf96;
+
+  --color-ink: #10201d;
+  --color-ink-h2: #123a32;
+  --color-ink-h3: #183d35;
+  --color-ink-muted: #53615d;
+  --color-ink-tertiary: #7a8581;
+  --color-surface: #ffffff;
+  --color-elevated: #fbfaf5;
+  --color-line: rgb(16 32 29 / 0.08);
+
+  --color-success: #18c58f;
+  --color-warning: #c98a2e;
+  --color-error: #c9483f;
+
+  --shadow-card: 0 1px 2px 0 rgb(16 32 29 / 0.04), 0 8px 20px -8px rgb(16 32 29 / 0.1);
+  --shadow-card-hover: 0 1px 2px 0 rgb(16 32 29 / 0.05), 0 20px 36px -14px rgb(16 32 29 / 0.16), 0 0 0 1px rgb(15 143 112 / 0.14);
+  --shadow-elevated: 0 30px 70px -24px rgb(16 32 29 / 0.28), 0 0 0 1px rgb(16 32 29 / 0.05);
+  --shadow-glow-emerald: 0 0 0 1px rgb(15 143 112 / 0.3), 0 10px 28px -8px rgb(15 143 112 / 0.35);
+  --shadow-glow-teal: 0 0 0 1px rgb(28 165 140 / 0.25), 0 8px 22px -8px rgb(28 165 140 / 0.3);
+  --shadow-glow-gold: 0 0 0 1px rgb(199 164 90 / 0.3), 0 8px 20px -8px rgb(199 164 90 / 0.3);
 }
 
 @theme inline {
-  --color-obsidian: var(--color-obsidian);
-  --color-charcoal: var(--color-charcoal);
-  --color-surface: var(--color-surface);
-  --color-elevated: var(--color-elevated);
+  --color-ivory: var(--color-ivory);
+  --color-warm: var(--color-warm);
+  --color-sage: var(--color-sage);
+  --color-white: var(--color-white);
+  --color-deep: var(--color-deep);
+  --color-forest: var(--color-forest);
   --color-emerald: var(--color-emerald);
   --color-teal: var(--color-teal);
   --color-gold: var(--color-gold);
   --color-gold-light: var(--color-gold-light);
   --color-ink: var(--color-ink);
+  --color-ink-h2: var(--color-ink-h2);
+  --color-ink-h3: var(--color-ink-h3);
   --color-ink-muted: var(--color-ink-muted);
   --color-ink-tertiary: var(--color-ink-tertiary);
+  --color-surface: var(--color-surface);
+  --color-elevated: var(--color-elevated);
   --color-line: var(--color-line);
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
@@ -61,8 +75,8 @@
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fade-in 0.5s ease-out both;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-float-slow: float 12s ease-in-out infinite;
   --animate-glow: glow-pulse 4s ease-in-out infinite;
 
   @keyframes fade-up {
@@ -98,40 +112,57 @@
   @keyframes glow-pulse {
     0%,
     100% {
-      opacity: 0.5;
+      opacity: 0.45;
     }
     50% {
-      opacity: 1;
+      opacity: 0.9;
     }
   }
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-obsidian);
-  /* Obsidian base → subtle emerald glow → subtle teal transition →
-     occasional restrained champagne highlight, per the brand's color
-     grading rule: soft, layered, never neon. */
-  background-image:
-    radial-gradient(1100px circle at 12% -10%, rgb(0 184 135 / 0.14), transparent 55%),
-    radial-gradient(900px circle at 92% 18%, rgb(25 211 174 / 0.12), transparent 50%),
-    radial-gradient(800px circle at 50% 110%, rgb(214 179 106 / 0.05), transparent 55%);
-  background-attachment: fixed;
+  background: var(--color-ivory);
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-h1,
-h2,
+h1 {
+  font-family: var(--font-heading), var(--font-sans), sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+h2 {
+  font-family: var(--font-heading), var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-h2);
+}
+
 h3,
 h4,
 h5,
 h6 {
   font-family: var(--font-heading), var(--font-sans), sans-serif;
   letter-spacing: -0.01em;
+  color: var(--color-ink-h3);
+}
+
+/* Inside a dark section, headings must read as ivory, not deep-green —
+   .surface-deep/.surface-forest override --color-ink*, this makes h1–h6
+   actually follow that override instead of the fixed light-mode tokens. */
+.surface-deep h1,
+.surface-deep h2,
+.surface-deep h3,
+.surface-deep h4,
+.surface-forest h1,
+.surface-forest h2,
+.surface-forest h3,
+.surface-forest h4 {
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,10 +178,9 @@ h6 {
 
 ::selection {
   background: var(--color-emerald);
-  color: var(--color-obsidian);
+  color: var(--color-white);
 }
 
-/* Scrollbar tuned for the dark theme */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -159,80 +189,116 @@ h6 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(16 32 29 / 0.18);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(255 255 255 / 0.2);
+  background: rgb(16 32 29 / 0.28);
 }
 
-/* Reusable primitives shared across the site */
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Elevated glass card: sits on --color-surface, blurred, soft border +
-     inset highlight. Used for the default card treatment everywhere. */
+  /* Dark contrast sections — scoped token overrides so every existing
+     component (cards, borders, badges, buttons, headings, muted text)
+     automatically re-themes for a dark-green background. Two tones for
+     rhythm/variety: .surface-deep is the darkest (footer, CTA), .surface-forest
+     a touch lighter/richer (mid-page benefit section). */
+  .surface-deep,
+  .surface-forest {
+    --color-ink: var(--color-ivory);
+    --color-ink-muted: rgb(244 241 232 / 0.74);
+    --color-ink-tertiary: rgb(244 241 232 / 0.52);
+    --color-surface: rgb(255 255 255 / 0.05);
+    --color-elevated: rgb(255 255 255 / 0.08);
+    --color-line: rgb(244 241 232 / 0.14);
+    color: var(--color-ink);
+  }
+
+  .surface-deep {
+    background-color: var(--color-deep);
+  }
+
+  .surface-forest {
+    background-color: var(--color-forest);
+  }
+
+  .surface-white {
+    background-color: var(--color-white);
+  }
+
+  .surface-sage {
+    background-color: var(--color-sage);
+  }
+
+  .surface-ivory {
+    background-color: var(--color-ivory);
+  }
+
+  .surface-warm {
+    background-color: var(--color-warm);
+  }
+
+  /* Default card: adapts automatically via the scoped tokens above — a
+     real white card with a soft warm shadow on light sections, a subtle
+     glass card on dark sections. */
   .card-surface {
-    @apply relative rounded-2xl border border-line bg-surface/70 shadow-[var(--shadow-card)] backdrop-blur-xl transition-all duration-300;
+    @apply relative rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition-all duration-300;
   }
 
   .card-surface-hover {
-    @apply hover:-translate-y-1 hover:border-emerald/35 hover:bg-elevated/80 hover:shadow-[var(--shadow-card-hover)];
+    @apply hover:-translate-y-1 hover:border-emerald/30 hover:shadow-[var(--shadow-card-hover)];
   }
 
-  /* True gradient-border card for hero-level / featured surfaces — the
-     border sweeps through all three accent colors, ending on gold, so the
-     site's most important surfaces always read as "premium". */
   .card-premium {
     @apply relative rounded-[20px] p-[1px] transition-all duration-300;
-    background: linear-gradient(135deg, rgb(0 184 135 / 0.55), rgb(25 211 174 / 0.35) 55%, rgb(214 179 106 / 0.4));
+    background: linear-gradient(135deg, rgb(15 143 112 / 0.45), rgb(28 165 140 / 0.3) 55%, rgb(199 164 90 / 0.55));
   }
 
   .card-premium-inner {
-    @apply relative h-full rounded-[19px] bg-elevated/95 backdrop-blur-xl;
-  }
-
-  .glass {
-    @apply border border-line bg-white/[0.04] backdrop-blur-xl;
+    @apply relative h-full rounded-[19px] bg-elevated backdrop-blur-xl;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald to-teal bg-[length:160%_100%] bg-[position:0%_0%] px-5 py-2.5 text-sm font-semibold text-obsidian shadow-[var(--shadow-glow-emerald)] transition-all duration-200 hover:bg-[position:100%_0%] hover:brightness-110 hover:shadow-[0_0_0_1px_rgb(0_184_135_/_0.45),0_12px_36px_-6px_rgb(0_184_135_/_0.6)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald to-teal bg-[length:160%_100%] bg-[position:0%_0%] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-glow-emerald)] transition-all duration-200 hover:bg-[position:100%_0%] hover:shadow-[0_0_0_1px_rgb(15_143_112_/_0.4),0_14px_32px_-8px_rgb(15_143_112_/_0.45)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-50 disabled:pointer-events-none;
   }
 
+  /* Light-surface secondary CTA — warm ivory/white with an emerald border
+     and dark-green text, matching the "hero CTA" spec exactly. Used in
+     light sections; dark sections use the explicit on-dark overrides at
+     each call site (transparent + ivory text + emerald border). */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-ink backdrop-blur-xl transition-all duration-200 hover:border-emerald/45 hover:bg-white/[0.07] hover:shadow-[0_8px_24px_-8px_rgb(0_184_135_/_0.3)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald;
-  }
-
-  /* Obsidian + champagne border — reserved for deliberately "premium"
-     moments (rare by design; not a workhorse button). */
-  .btn-premium {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold/35 bg-obsidian px-5 py-2.5 text-sm font-semibold text-gold-light backdrop-blur-xl transition-all duration-200 hover:border-gold/60 hover:bg-white/[0.03] hover:shadow-[var(--shadow-glow-gold)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-emerald/30 bg-warm px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald/55 hover:bg-white active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-ink/[0.05] hover:text-ink;
+  }
+
+  /* Rare — reserved for deliberately premium moments only. */
+  .btn-premium {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold/45 bg-transparent px-5 py-2.5 text-sm font-semibold text-gold backdrop-blur-xl transition-all duration-200 hover:border-gold/70 hover:shadow-[var(--shadow-glow-gold)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-teal;
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald;
   }
 
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
   }
 
-  /* Gradient icon tiles — cycle variants a–d, all within the brand
-     palette. icon-tile-d is the only one that ever touches gold, and only
-     as a soft third gradient stop. */
+  /* Gradient icon tiles — cycle a–d, all within the brand palette. White
+     glyphs read cleanly against every stop (emerald/teal are mid-toned,
+     gold is used only as a soft third stop in -d, never dominant). */
   .icon-tile {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-obsidian shadow-[0_8px_20px_-6px_rgb(0_184_135_/_0.45)] ring-1 ring-white/10 transition-transform duration-300;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_22px_-8px_rgb(15_143_112_/_0.35)] ring-1 ring-white/15 transition-transform duration-300;
   }
 
   .icon-tile-a {
-    @apply bg-gradient-to-br from-emerald to-teal;
+    @apply bg-gradient-to-br from-emerald to-forest;
   }
 
   .icon-tile-b {
@@ -240,107 +306,68 @@ h6 {
   }
 
   .icon-tile-c {
-    @apply bg-gradient-to-br from-emerald to-charcoal text-ink;
+    @apply bg-gradient-to-br from-forest to-deep;
   }
 
   .icon-tile-d {
-    @apply bg-gradient-to-br from-emerald via-teal to-gold text-obsidian;
-  }
-
-  /* Dark hero/panel sections with soft glow orbs */
-  .surface-dark {
-    @apply relative overflow-hidden bg-obsidian text-white;
+    @apply bg-gradient-to-br from-emerald via-teal to-gold;
   }
 
   .bg-grid-pattern {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgb(16 32 29 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 32 29 / 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
   }
 
-  .text-gradient-teal {
-    @apply bg-gradient-to-r from-teal to-emerald bg-clip-text text-transparent;
+  .bg-grid-pattern-dark {
+    background-image:
+      linear-gradient(to right, rgb(244 241 232 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(244 241 232 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
   }
 
   .text-gradient-premium {
-    @apply bg-gradient-to-r from-white via-teal to-gold-light bg-clip-text text-transparent;
-  }
-
-  /* Section mesh backgrounds — a 4-stop depth ladder (charcoal → surface →
-     elevated → a rare gold-tinted near-black) rotated across sections so
-     nothing reads as a flat, plain panel, and the whole page feels like one
-     continuous layered environment rather than abrupt block transitions. */
-  .section-mesh-charcoal {
-    background-color: var(--color-charcoal);
-    background-image:
-      radial-gradient(650px circle at 12% 8%, rgb(0 184 135 / 0.14), transparent 58%),
-      radial-gradient(550px circle at 90% 85%, rgb(25 211 174 / 0.11), transparent 55%);
-  }
-
-  .section-mesh-surface {
-    background-color: var(--color-surface);
-    background-image:
-      radial-gradient(650px circle at 85% 0%, rgb(25 211 174 / 0.18), transparent 55%),
-      radial-gradient(500px circle at 8% 95%, rgb(0 184 135 / 0.1), transparent 55%);
-  }
-
-  .section-mesh-elevated {
-    background-color: var(--color-elevated);
-    background-image:
-      radial-gradient(560px circle at 15% 100%, rgb(25 211 174 / 0.12), transparent 55%),
-      radial-gradient(520px circle at 85% 0%, rgb(0 184 135 / 0.14), transparent 55%);
-  }
-
-  /* The one section treatment allowed to lean into gold — reserved for a
-     single high-value moment (e.g. a closing CTA), never a default. */
-  .section-mesh-gold {
-    background-color: #0e0c10;
-    background-image:
-      radial-gradient(620px circle at 50% -10%, rgb(214 179 106 / 0.14), transparent 60%),
-      radial-gradient(520px circle at 92% 100%, rgb(0 184 135 / 0.12), transparent 55%);
+    @apply bg-gradient-to-r from-emerald via-teal to-forest bg-clip-text text-transparent;
   }
 
   .section-divider {
-    @apply relative border-y border-white/[0.06];
+    @apply relative border-y border-line;
   }
 
-  /* Status pills tuned for dark surfaces (translucent fill + bright text) */
   .badge-success {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-success/15 text-success ring-1 ring-success/25;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-success/12 text-success ring-1 ring-success/25;
   }
 
   .badge-warning {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-warning/15 text-warning ring-1 ring-warning/25;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-warning/12 text-warning ring-1 ring-warning/25;
   }
 
   .badge-danger {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-error/15 text-error ring-1 ring-error/25;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-error/12 text-error ring-1 ring-error/25;
   }
 
   .badge-info {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-teal/15 text-teal ring-1 ring-teal/25;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-teal/12 text-teal ring-1 ring-teal/25;
   }
 
   .badge-neutral {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-white/[0.06] text-ink-muted ring-1 ring-white/10;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-ink/[0.05] text-ink-muted ring-1 ring-ink/10;
   }
 
-  /* Rare, deliberate champagne-gold accent — used only for "Best Value" /
-     highest-tier callouts so gold never becomes a workhorse color. */
   .badge-rare {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-gold/15 text-gold-light ring-1 ring-gold/30;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-gold/15 text-gold ring-1 ring-gold/35;
   }
 
   .alert-danger {
-    @apply rounded-lg border border-error/25 bg-error/10 px-4 py-3 text-sm text-error;
+    @apply rounded-lg border border-error/25 bg-error/8 px-4 py-3 text-sm text-error;
   }
 
   .alert-warning {
-    @apply rounded-lg border border-warning/25 bg-warning/10 px-3 py-2 text-sm text-warning;
+    @apply rounded-lg border border-warning/25 bg-warning/8 px-3 py-2 text-sm text-warning;
   }
 
   .alert-success {
-    @apply rounded-lg border border-success/25 bg-success/10 px-3 py-2 text-sm text-success;
+    @apply rounded-lg border border-success/25 bg-success/8 px-3 py-2 text-sm text-success;
   }
 }
