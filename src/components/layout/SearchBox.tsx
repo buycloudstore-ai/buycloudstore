@@ -101,7 +101,7 @@ export function SearchBox({ className }: { className?: string }) {
           role="combobox"
           aria-expanded={open && results.length > 0}
           aria-controls="search-results"
-          className="w-full rounded-xl border border-line bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-ink placeholder:text-ink-muted/70 outline-none transition-all duration-200 focus:border-emerald/50 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgb(16_185_129_/_0.15)]"
+          className="w-full rounded-xl border border-line bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-ink placeholder:text-ink-muted/70 outline-none transition-all duration-200 focus:border-emerald/50 focus:bg-white/[0.06] focus:shadow-[0_0_0_3px_rgb(0_184_135_/_0.15)]"
         />
         {query && (
           <button
@@ -122,12 +122,12 @@ export function SearchBox({ className }: { className?: string }) {
         <div
           id="search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-96 overflow-y-auto rounded-xl border border-line bg-card/95 p-2 shadow-elevated backdrop-blur-xl animate-fade-in"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-96 overflow-y-auto rounded-xl border border-line bg-elevated/95 p-2 shadow-[var(--shadow-elevated)] backdrop-blur-xl animate-fade-in"
         >
           {results.length === 0 ? (
             <div className="px-3 py-6 text-center text-sm text-ink-muted">
               No products found for &ldquo;{query}&rdquo;.{" "}
-              <Link href="/cloud-accounts" onClick={() => setOpen(false)} className="text-emerald-300 hover:underline">
+              <Link href="/cloud-accounts" onClick={() => setOpen(false)} className="text-emerald hover:underline">
                 Browse all providers
               </Link>
               .

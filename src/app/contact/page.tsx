@@ -16,7 +16,7 @@ export default function ContactPage() {
     <div className="container-page py-10 sm:py-14">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
       <div className="mt-6 max-w-2xl">
-        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{contact.heading}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{contact.heading}</h1>
         <p className="mt-3 text-base leading-relaxed text-ink-muted">{contact.intro}</p>
       </div>
 
@@ -56,7 +56,7 @@ export default function ContactPage() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm font-medium text-emerald-300">{contact.closing}</p>
+        <p className="mt-8 text-sm font-medium text-emerald">{contact.closing}</p>
       </div>
     </div>
   );

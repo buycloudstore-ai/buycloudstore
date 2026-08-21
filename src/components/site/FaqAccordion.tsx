@@ -40,7 +40,7 @@ export function FaqAccordion({ faqs, idPrefix = "faq" }: { faqs: FaqItem[]; idPr
                 <Plus
                   className={cn(
                     "h-4 w-4 shrink-0 rounded-full text-ink-muted transition-transform duration-300",
-                    isOpen && "rotate-45 bg-emerald/20 text-emerald-300"
+                    isOpen && "rotate-45 bg-emerald/20 text-emerald"
                   )}
                   aria-hidden
                 />

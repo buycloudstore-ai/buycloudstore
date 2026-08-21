@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Cloud, Menu, MessageCircle, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ const navItems = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -55,13 +57,13 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b backdrop-blur-xl transition-all duration-300",
-        scrolled ? "border-line bg-obsidian/80 shadow-[0_1px_0_0_rgb(255_255_255_/_0.06),0_16px_40px_-20px_rgb(2_10_8_/_0.9)]" : "border-transparent bg-obsidian/50"
+        scrolled ? "border-emerald/[0.12] bg-obsidian/85 shadow-[0_1px_0_0_rgb(255_255_255_/_0.05),0_16px_40px_-20px_rgb(0_0_0_/_0.9)]" : "border-line/60 bg-obsidian/60"
       )}
     >
       {/* Level 1 — brand, search, Telegram, cart */}
       <div className="container-page flex h-16 items-center gap-4 lg:gap-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald to-forest text-white shadow-sm">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald to-charcoal text-obsidian shadow-sm">
             <Cloud className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
@@ -75,7 +77,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted hover:bg-white/[0.06] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink md:hidden"
             aria-label="Search"
             aria-expanded={mobileSearchOpen}
           >
@@ -84,14 +86,20 @@ export function Header() {
           <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-primary hidden sm:inline-flex">
             <MessageCircle className="h-4 w-4" /> Telegram
           </a>
-          <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Chat on Telegram" className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted hover:bg-white/[0.06] sm:hidden">
+          <a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on Telegram"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:hidden"
+          >
             <MessageCircle className="h-5 w-5" />
           </a>
           <CartButton />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted hover:bg-white/[0.06] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink lg:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
@@ -107,13 +115,30 @@ export function Header() {
       )}
 
       {/* Level 2 — primary navigation */}
-      <div className="hidden border-t border-line/70 lg:block">
+      <div className="hidden border-t border-line/60 lg:block">
         <nav className="container-page flex h-11 items-center gap-1" aria-label="Primary">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink">
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            const isActive = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "group relative px-3 py-1.5 text-sm font-medium transition-colors duration-200",
+                  isActive ? "text-ink" : "text-ink-muted hover:text-ink"
+                )}
+              >
+                {item.label}
+                <span
+                  className={cn(
+                    "pointer-events-none absolute inset-x-3 -bottom-px h-px origin-left bg-gradient-to-r from-emerald to-gold transition-transform duration-200 ease-out",
+                    isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                  )}
+                  aria-hidden
+                />
+              </Link>
+            );
+          })}
         </nav>
       </div>
 
@@ -122,7 +147,7 @@ export function Header() {
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-white/[0.06]">
+                <Link href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/[0.06]">
                   {item.label}
                 </Link>
               </li>

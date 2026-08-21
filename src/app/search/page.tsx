@@ -38,7 +38,7 @@ export default function SearchPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Search" }]} />
-      <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Search Cloud Accounts</h1>
+      <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Search Cloud Accounts</h1>
 
       <div className="relative mt-6 max-w-xl">
         <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden />
@@ -74,7 +74,7 @@ export default function SearchPage() {
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{r.providerName}</p>
                     <h3 className="mt-0.5 truncate font-semibold text-ink">{r.variantLabel}</h3>
-                    <p className="mt-1 text-sm font-bold text-emerald-300">{formatPrice(r.price)}</p>
+                    <p className="mt-1 text-sm font-bold text-emerald">{formatPrice(r.price)}</p>
                   </div>
                 </Link>
               ))}

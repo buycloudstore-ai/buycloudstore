@@ -24,17 +24,17 @@ export function CTASection({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(550px circle at 50% 0%, rgba(6,182,212,0.28), transparent 60%), radial-gradient(450px circle at 100% 100%, rgba(13,148,136,0.2), transparent 55%)",
+                "radial-gradient(550px circle at 50% 0%, rgba(25,211,174,0.24), transparent 60%), radial-gradient(450px circle at 100% 100%, rgba(214,179,106,0.14), transparent 55%)",
             }}
             aria-hidden
           />
-          <span className="icon-tile icon-tile-b animate-glow relative h-14 w-14">
+          <span className="icon-tile icon-tile-d animate-glow relative h-14 w-14">
             <Send className="h-6 w-6" />
           </span>
           <div className="relative max-w-3xl space-y-4">
-            <h2 className="text-2xl font-bold text-white sm:text-3xl">{heading}</h2>
+            <h2 className="text-2xl font-extrabold text-ink sm:text-3xl">{heading}</h2>
             {paragraphs.map((p, i) => (
-              <p key={i} className="leading-relaxed text-white/70">
+              <p key={i} className="leading-relaxed text-ink-muted">
                 {p}
               </p>
             ))}
@@ -43,11 +43,11 @@ export function CTASection({
             <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
               <MessageCircle className="h-4 w-4" /> Chat on Telegram
             </a>
-            <Link href={secondaryHref} className="btn-secondary !border-white/20 !bg-transparent !text-white hover:!border-aqua hover:!text-aqua">
+            <Link href={secondaryHref} className="btn-secondary !border-white/20 !bg-transparent !text-white hover:!border-teal hover:!text-teal">
               {secondaryLabel} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {tagline && <p className="relative max-w-2xl text-sm text-white/50">{tagline}</p>}
+          {tagline && <p className="relative max-w-2xl text-sm text-ink-tertiary">{tagline}</p>}
         </div>
       </div>
     </section>

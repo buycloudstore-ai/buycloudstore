@@ -54,7 +54,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(600px circle at 50% 0%, rgba(16,185,129,0.28), transparent 60%), radial-gradient(500px circle at 90% 100%, rgba(6,182,212,0.16), transparent 55%)",
+              "radial-gradient(600px circle at 50% 0%, rgba(0,184,135,0.26), transparent 60%), radial-gradient(500px circle at 90% 100%, rgba(25,211,174,0.15), transparent 55%)",
           }}
           aria-hidden
         />
@@ -67,7 +67,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
                 <IconTile icon={getProviderIcon(provider.slug)} index={providerIndex} size="lg" />
                 <div>
                   <span className="badge-info">Cloud Account</span>
-                  <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">{provider.pageTitle}</h1>
+                  <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{provider.pageTitle}</h1>
                 </div>
               </div>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">{provider.heroSubtitle}</p>
@@ -89,7 +89,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {provider.features.map((f) => (
             <div key={f.title} className="card-surface flex gap-3 p-5">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden />
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald" aria-hidden />
               <div>
                 <h3 className="text-sm font-semibold text-ink">{f.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-ink-muted">{f.description}</p>
@@ -100,14 +100,14 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
       </section>
 
       {/* What you get + Perfect for */}
-      <section className="section-mesh-forest relative border-y border-white/[0.06] py-16 sm:py-20">
+      <section className="section-mesh-charcoal relative border-y border-white/[0.06] py-16 sm:py-20">
         <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Delivery" title="What You Get" align="left" />
             <ul className="mt-6 flex flex-col gap-3">
               {provider.whatYouGet.map((item) => (
                 <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-ink-muted">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-aqua" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden />
                   {item}
                 </li>
               ))}
@@ -142,7 +142,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
 
       {/* How to choose */}
       {provider.howToChoose.length > 0 && (
-        <section className="section-mesh-slate relative border-y border-white/[0.06] py-16 sm:py-20">
+        <section className="section-mesh-elevated relative border-y border-white/[0.06] py-16 sm:py-20">
           <div className="container-page max-w-3xl">
             <SectionHeading eyebrow="Guidance" title="How to Choose the Right Package" />
             <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
@@ -201,7 +201,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
       </section>
 
       {/* FAQ */}
-      <section className="section-mesh-forest relative border-y border-white/[0.06] py-16 sm:py-20">
+      <section className="section-mesh-charcoal relative border-y border-white/[0.06] py-16 sm:py-20">
         <div className="container-page max-w-3xl">
           <SectionHeading eyebrow="Questions" title={`${provider.name} FAQ`} />
           <div className="card-premium mt-10">

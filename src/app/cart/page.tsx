@@ -35,7 +35,7 @@ export default function CartPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Cart" }]} />
-      <h1 className="mt-4 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Your Cart</h1>
+      <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Your Cart</h1>
 
       {isEmpty ? (
         <div className="mt-12">
@@ -53,7 +53,7 @@ export default function CartPage() {
             {cart.items.map((item) => (
               <div key={`${item.providerSlug}-${item.variantId}`} className="card-surface flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-aqua">{item.providerName}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-gold-light">{item.providerName}</p>
                   <h3 className="mt-1 truncate font-semibold text-ink">{item.variantLabel}</h3>
                   <p className="mt-1 text-sm text-ink-muted">{formatPrice(item.price)} each</p>
                 </div>
@@ -82,14 +82,14 @@ export default function CartPage() {
                     type="button"
                     aria-label={`Remove ${item.variantLabel} from cart`}
                     onClick={() => cart.removeItem(item.providerSlug, item.variantId)}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-red-400/10 hover:text-red-300"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-error/10 hover:text-error"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
             ))}
-            <button type="button" onClick={cart.clear} className="self-start text-sm font-medium text-ink-muted hover:text-red-300">
+            <button type="button" onClick={cart.clear} className="self-start text-sm font-medium text-ink-muted transition-colors hover:text-error">
               Clear cart
             </button>
           </div>
@@ -99,7 +99,7 @@ export default function CartPage() {
               <h2 className="text-lg font-semibold text-ink">Order Summary</h2>
               <div className="flex items-center justify-between border-t border-line pt-4 text-base">
                 <span className="text-ink-muted">Subtotal</span>
-                <span className="font-bold text-ink">{formatPrice(cart.subtotal)}</span>
+                <span className="font-extrabold text-gold-light">{formatPrice(cart.subtotal)}</span>
               </div>
               <p className="text-xs leading-relaxed text-ink-muted">
                 No payment happens on this site. Copying your order sends the details to your clipboard, then opens our Telegram chat where you paste it to confirm.

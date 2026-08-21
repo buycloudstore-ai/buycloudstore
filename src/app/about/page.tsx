@@ -27,7 +27,7 @@ export default function AboutPage() {
     <div className="container-page py-10 sm:py-14">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
       <div className="mt-6 max-w-2xl">
-        <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">About {SITE.name}</h1>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">About {SITE.name}</h1>
         <p className="mt-4 text-base leading-relaxed text-ink-muted">
           {SITE.name} is a marketplace for 100% verified, fully activated, and ready-to-use cloud accounts across the world&apos;s leading providers — {providers.map((p) => p.name).join(", ")}. We
           provide detailed, transparent pricing for every package, and every order is completed directly with our team on Telegram.
