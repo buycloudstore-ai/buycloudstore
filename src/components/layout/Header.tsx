@@ -57,13 +57,13 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-40 border-b backdrop-blur-xl transition-all duration-300",
-        scrolled ? "border-ink/[0.07] bg-[rgb(251_250_245_/_0.92)] shadow-[0_1px_2px_rgb(16_32_29_/_0.04),0_16px_32px_-24px_rgb(16_32_29_/_0.25)]" : "border-transparent bg-[rgb(251_250_245_/_0.7)]"
+        scrolled ? "border-line bg-[rgb(8_11_24_/_0.85)] shadow-[0_1px_0_0_rgb(120_140_255_/_0.08),0_20px_40px_-24px_rgb(0_0_0_/_0.9)]" : "border-transparent bg-[rgb(8_11_24_/_0.55)]"
       )}
     >
       {/* Level 1 — brand, search, Telegram, cart */}
       <div className="container-page flex h-16 items-center gap-4 lg:gap-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-white shadow-sm ring-1 ring-gold/40">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)]">
             <Cloud className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
@@ -77,7 +77,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-forest transition-colors hover:bg-ink/[0.05] md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink md:hidden"
             aria-label="Search"
             aria-expanded={mobileSearchOpen}
           >
@@ -91,7 +91,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on Telegram"
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-forest transition-colors hover:bg-ink/[0.05] sm:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:hidden"
           >
             <MessageCircle className="h-5 w-5" />
           </a>
@@ -99,7 +99,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-forest transition-colors hover:bg-ink/[0.05] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink lg:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
@@ -109,13 +109,13 @@ export function Header() {
       </div>
 
       {mobileSearchOpen && (
-        <div className="border-t border-ink/[0.06] px-4 py-3 md:hidden">
+        <div className="border-t border-line px-4 py-3 md:hidden">
           <SearchBox />
         </div>
       )}
 
       {/* Level 2 — primary navigation */}
-      <div className="hidden border-t border-ink/[0.06] lg:block">
+      <div className="hidden border-t border-line lg:block">
         <nav className="container-page flex h-11 items-center gap-1" aria-label="Primary">
           {navItems.map((item) => {
             const isActive = item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href);
@@ -125,13 +125,13 @@ export function Header() {
                 href={item.href}
                 className={cn(
                   "group relative px-3 py-1.5 text-sm font-semibold transition-colors duration-200",
-                  isActive ? "text-forest" : "text-ink-muted hover:text-forest"
+                  isActive ? "text-ink" : "text-ink-muted hover:text-ink"
                 )}
               >
                 {item.label}
                 <span
                   className={cn(
-                    "pointer-events-none absolute inset-x-3 -bottom-px h-[2px] origin-left bg-gradient-to-r from-emerald to-gold transition-transform duration-200 ease-out",
+                    "pointer-events-none absolute inset-x-3 -bottom-px h-[2px] origin-left bg-gradient-to-r from-violet to-blue-light shadow-[0_0_8px_rgb(124_58_237_/_0.6)] transition-transform duration-200 ease-out",
                     isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                   )}
                   aria-hidden
@@ -143,11 +143,11 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <nav className="animate-fade-in border-t border-ink/[0.06] bg-warm px-4 py-3 lg:hidden" aria-label="Primary">
+        <nav className="animate-fade-in border-t border-line bg-deep px-4 py-3 lg:hidden" aria-label="Primary">
           <ul className="flex flex-col gap-1">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-ink/[0.05]">
+                <Link href={item.href} onClick={() => setMobileOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-white/[0.06]">
                   {item.label}
                 </Link>
               </li>

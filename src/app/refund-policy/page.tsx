@@ -21,14 +21,14 @@ export default function RefundPolicyPage() {
         <div className="mt-10 overflow-x-auto rounded-2xl border border-line">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-line bg-ivory text-xs uppercase tracking-wide text-ink-muted">
+              <tr className="border-b border-line bg-white/[0.03] text-xs uppercase tracking-wide text-ink-muted">
                 <th className="px-5 py-3 font-semibold">Condition</th>
                 <th className="px-5 py-3 font-semibold">Refund Status</th>
               </tr>
             </thead>
             <tbody>
               {refundPolicy.eligibility.map((row) => (
-                <tr key={row.condition} className="border-b border-line bg-white last:border-0 odd:bg-ivory/40">
+                <tr key={row.condition} className="border-b border-line bg-glass last:border-0 odd:bg-white/[0.02]">
                   <td className="px-5 py-3 text-ink-muted">{row.condition}</td>
                   <td className="px-5 py-3">
                     <span className={row.eligible ? "badge-success" : "badge-danger"}>
@@ -44,7 +44,7 @@ export default function RefundPolicyPage() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
           <div>
-            <h2 className="text-lg font-semibold text-emerald">When Refunds Are Issued</h2>
+            <h2 className="text-lg font-semibold text-violet-light">When Refunds Are Issued</h2>
             <div className="mt-4 flex flex-col gap-4">
               {refundPolicy.issued.map((item) => (
                 <div key={item.title} className="card-surface p-5">
@@ -72,7 +72,7 @@ export default function RefundPolicyPage() {
           <ol className="mt-4 flex flex-col gap-3">
             {refundPolicy.howToRequest.map((step, i) => (
               <li key={step} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald/15 text-xs font-bold text-emerald">{i + 1}</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet/15 text-xs font-bold text-violet-light">{i + 1}</span>
                 {step}
               </li>
             ))}
@@ -83,7 +83,7 @@ export default function RefundPolicyPage() {
 
         <p className="mt-6 text-sm text-ink-muted">
           Questions about this policy? Reach us on Telegram at <span className="font-medium text-ink">{TELEGRAM_HANDLE}</span> or email{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-emerald hover:underline">
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="text-violet-light hover:underline">
             {SUPPORT_EMAIL}
           </a>
           .

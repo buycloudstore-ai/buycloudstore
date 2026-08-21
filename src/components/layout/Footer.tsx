@@ -20,7 +20,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
       <ul className="mt-4 flex flex-col gap-2.5">
         {links.map((link) => (
           <li key={link.label + link.href}>
-            <Link href={link.href} className="text-sm text-ink-muted transition-colors hover:text-emerald">
+            <Link href={link.href} className="text-sm text-ink-muted transition-colors hover:text-ink">
               {link.label}
             </Link>
           </li>
@@ -35,21 +35,21 @@ export function Footer() {
   const cloudAccountsLinks = providers.map((p) => ({ label: navLabels[p.slug] ?? p.name, href: p.route }));
 
   return (
-    <footer className="surface-deep relative mt-24 overflow-hidden border-t border-gold/15">
+    <footer className="surface-void relative mt-24 overflow-hidden border-t border-line">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet/60 to-transparent"
         aria-hidden
       />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(700px circle at 8% 0%, rgb(15 143 112 / 0.14), transparent 55%)" }}
+        style={{ background: "radial-gradient(750px circle at 10% 0%, rgb(124 58 237 / 0.1), transparent 55%), radial-gradient(650px circle at 95% 100%, rgb(37 99 235 / 0.08), transparent 55%)" }}
         aria-hidden
       />
       <div className="container-page relative py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-white shadow-sm ring-1 ring-gold/40">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)]">
                 <Cloud className="h-5 w-5" />
               </span>
               <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
@@ -70,19 +70,19 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Support</h3>
             <ul className="mt-4 flex flex-col gap-2.5 text-sm text-ink-muted">
               <li>
-                <Link href="/contact" className="transition-colors hover:text-emerald">
+                <Link href="/contact" className="transition-colors hover:text-ink">
                   Contact Us
                 </Link>
               </li>
               <li className="flex items-center gap-2">
-                <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-emerald">
+                <MessageCircle className="h-3.5 w-3.5 shrink-0 text-violet-light" aria-hidden />
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
                   {TELEGRAM_HANDLE}
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="break-all transition-colors hover:text-emerald">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-violet-light" aria-hidden />
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="break-all transition-colors hover:text-ink">
                   {SUPPORT_EMAIL}
                 </a>
               </li>
@@ -90,7 +90,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-ink-tertiary sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} {SITE.name}. All rights reserved.
           </p>

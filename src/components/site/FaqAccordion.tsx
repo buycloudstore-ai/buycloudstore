@@ -34,13 +34,13 @@ export function FaqAccordion({ faqs, idPrefix = "faq" }: { faqs: FaqItem[]; idPr
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-ink transition-colors hover:text-emerald sm:px-6 sm:py-5 sm:text-base"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-ink transition-colors hover:text-violet-light sm:px-6 sm:py-5 sm:text-base"
               >
                 <span>{faq.question}</span>
                 <Plus
                   className={cn(
                     "h-4 w-4 shrink-0 rounded-full text-ink-muted transition-transform duration-300",
-                    isOpen && "rotate-45 bg-emerald/20 text-emerald"
+                    isOpen && "rotate-45 bg-violet/20 text-violet-light"
                   )}
                   aria-hidden
                 />

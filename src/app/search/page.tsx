@@ -48,7 +48,7 @@ export default function SearchPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Try “AWS”, “credit”, or “Azure”…"
           autoFocus
-          className="w-full rounded-xl border border-ink/10 bg-white py-3 pl-11 pr-4 text-sm text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.03)] outline-none placeholder:text-ink-tertiary transition-all focus:border-emerald/50 focus:shadow-[0_0_0_3px_rgb(15_143_112_/_0.15)]"
+          className="w-full rounded-xl border border-line bg-glass py-3 pl-11 pr-4 text-sm text-ink shadow-[inset_0_1px_2px_rgb(0_0_0_/_0.3)] outline-none backdrop-blur-xl placeholder:text-ink-tertiary transition-all focus:border-violet/50 focus:shadow-[0_0_0_3px_rgb(124_58_237_/_0.18)]"
         />
       </div>
 
@@ -74,7 +74,7 @@ export default function SearchPage() {
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{r.providerName}</p>
                     <h3 className="mt-0.5 truncate font-semibold text-ink">{r.variantLabel}</h3>
-                    <p className="mt-1 text-sm font-bold text-emerald">{formatPrice(r.price)}</p>
+                    <p className="mt-1 text-sm font-bold text-ink">{formatPrice(r.price)}</p>
                   </div>
                 </Link>
               ))}

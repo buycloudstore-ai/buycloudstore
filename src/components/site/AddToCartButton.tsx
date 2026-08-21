@@ -33,7 +33,7 @@ export function AddToCartButton({
     >
       {justAdded ? (
         <>
-          <Check className="h-4 w-4 text-emerald" /> Added to Cart
+          <Check className="h-4 w-4 text-violet-light" /> Added to Cart
         </>
       ) : (
         <>

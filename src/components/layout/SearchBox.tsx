@@ -101,7 +101,7 @@ export function SearchBox({ className }: { className?: string }) {
           role="combobox"
           aria-expanded={open && results.length > 0}
           aria-controls="search-results"
-          className="w-full rounded-xl border border-ink/10 bg-white py-2.5 pl-10 pr-9 text-sm text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.03)] outline-none placeholder:text-ink-tertiary transition-all duration-200 focus:border-emerald/50 focus:shadow-[0_0_0_3px_rgb(15_143_112_/_0.15)]"
+          className="w-full rounded-xl border border-line bg-glass py-2.5 pl-10 pr-9 text-sm text-ink shadow-[inset_0_1px_2px_rgb(0_0_0_/_0.3)] outline-none backdrop-blur-xl placeholder:text-ink-tertiary transition-all duration-200 focus:border-violet/50 focus:shadow-[0_0_0_3px_rgb(124_58_237_/_0.18)]"
         />
         {query && (
           <button
@@ -127,7 +127,7 @@ export function SearchBox({ className }: { className?: string }) {
           {results.length === 0 ? (
             <div className="px-3 py-6 text-center text-sm text-ink-muted">
               No products found for &ldquo;{query}&rdquo;.{" "}
-              <Link href="/cloud-accounts" onClick={() => setOpen(false)} className="text-emerald hover:underline">
+              <Link href="/cloud-accounts" onClick={() => setOpen(false)} className="text-violet-light hover:underline">
                 Browse all providers
               </Link>
               .
@@ -143,7 +143,7 @@ export function SearchBox({ className }: { className?: string }) {
                 onMouseEnter={() => setActiveIndex(i)}
                 className={cn(
                   "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors",
-                  i === activeIndex ? "bg-emerald/10" : "hover:bg-ink/[0.04]"
+                  i === activeIndex ? "bg-violet/15" : "hover:bg-white/[0.05]"
                 )}
               >
                 <IconTile icon={getProviderIcon(r.providerSlug)} index={r._providerIndex} size="sm" />

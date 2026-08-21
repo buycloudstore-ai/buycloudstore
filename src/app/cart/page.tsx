@@ -53,7 +53,7 @@ export default function CartPage() {
             {cart.items.map((item) => (
               <div key={`${item.providerSlug}-${item.variantId}`} className="card-surface flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-forest">{item.providerName}</p>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-violet-light">{item.providerName}</p>
                   <h3 className="mt-1 truncate font-semibold text-ink">{item.variantLabel}</h3>
                   <p className="mt-1 text-sm text-ink-muted">{formatPrice(item.price)} each</p>
                 </div>
@@ -99,7 +99,7 @@ export default function CartPage() {
               <h2 className="text-lg font-semibold text-ink">Order Summary</h2>
               <div className="flex items-center justify-between border-t border-line pt-4 text-base">
                 <span className="text-ink-muted">Subtotal</span>
-                <span className="rounded-md bg-gold/15 px-2 py-0.5 font-extrabold text-forest ring-1 ring-gold/30">{formatPrice(cart.subtotal)}</span>
+                <span className="rounded-md bg-violet/15 px-2 py-0.5 font-extrabold text-violet-light ring-1 ring-violet/30">{formatPrice(cart.subtotal)}</span>
               </div>
               <p className="text-xs leading-relaxed text-ink-muted">
                 No payment happens on this site. Copying your order sends the details to your clipboard, then opens our Telegram chat where you paste it to confirm.

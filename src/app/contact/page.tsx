@@ -56,7 +56,7 @@ export default function ContactPage() {
             </div>
           ))}
         </div>
-        <p className="mt-8 text-sm font-medium text-emerald">{contact.closing}</p>
+        <p className="mt-8 text-sm font-medium text-violet-light">{contact.closing}</p>
       </div>
     </div>
   );

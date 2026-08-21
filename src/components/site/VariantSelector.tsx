@@ -14,8 +14,8 @@ export function VariantSelector({ provider }: { provider: Provider }) {
   if (!selected) return null;
 
   // The highest-priced variant within each group is treated as that
-  // group's premium tier — a champagne-gold detail, derived from the
-  // real pricing data rather than an invented "featured" flag.
+  // group's premium tier — a magenta detail, derived from the real
+  // pricing data rather than an invented "featured" flag.
   const premiumIds = new Set(
     provider.variantGroups
       .filter((g) => g.variants.length > 1)
@@ -42,25 +42,25 @@ export function VariantSelector({ provider }: { provider: Provider }) {
                   className={cn(
                     "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
                     isSelected
-                      ? "border-emerald/60 bg-emerald/8 shadow-[0_0_0_1px_rgb(15_143_112_/_0.25)]"
+                      ? "border-violet/60 bg-violet/10 shadow-[0_0_0_1px_rgb(124_58_237_/_0.3)]"
                       : isPremium
-                        ? "border-gold/35 bg-gold/[0.06] hover:border-gold/55 hover:bg-gold/[0.1]"
-                        : "border-line bg-transparent hover:border-emerald/30 hover:bg-ink/[0.025]"
+                        ? "border-magenta/35 bg-magenta/[0.06] hover:border-magenta/55 hover:bg-magenta/[0.1]"
+                        : "border-line bg-transparent hover:border-violet/30 hover:bg-white/[0.03]"
                   )}
                 >
                   <span className="flex items-center gap-2.5">
                     <span
                       className={cn(
                         "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
-                        isSelected ? "border-emerald bg-emerald text-white" : "border-line text-transparent"
+                        isSelected ? "border-violet bg-violet text-white" : "border-line text-transparent"
                       )}
                     >
                       <Check className="h-3 w-3" />
                     </span>
                     <span className="text-sm font-medium text-ink">{variant.label}</span>
-                    {isPremium && <Crown className="h-3.5 w-3.5 shrink-0 text-gold" aria-label="Highest tier" />}
+                    {isPremium && <Crown className="h-3.5 w-3.5 shrink-0 text-magenta-light" aria-label="Highest tier" />}
                   </span>
-                  <span className={cn("shrink-0 text-sm font-bold", isPremium ? "text-forest" : "text-ink")}>{formatPrice(variant.price)}</span>
+                  <span className={cn("shrink-0 text-sm font-bold", isPremium ? "text-magenta-light" : "text-ink")}>{formatPrice(variant.price)}</span>
                 </button>
               );
             })}
@@ -68,7 +68,7 @@ export function VariantSelector({ provider }: { provider: Provider }) {
         </div>
       ))}
 
-      <div className={cn("mt-1 rounded-xl border p-4", selectedIsPremium ? "border-gold/30 bg-gold/[0.06]" : "border-line bg-ivory/60")}>
+      <div className={cn("mt-1 rounded-xl border p-4", selectedIsPremium ? "border-magenta/30 bg-magenta/[0.06]" : "border-line bg-white/[0.02]")}>
         <p className="text-sm leading-relaxed text-ink-muted">{selected.description}</p>
       </div>
 
@@ -77,8 +77,8 @@ export function VariantSelector({ provider }: { provider: Provider }) {
           <span className="text-sm font-medium text-ink-muted">Price</span>
           <span
             className={cn(
-              "text-2xl font-extrabold text-ink",
-              selectedIsPremium && "rounded-md bg-gold/15 px-2 py-0.5 ring-1 ring-gold/30"
+              "text-2xl font-extrabold",
+              selectedIsPremium ? "rounded-md bg-magenta/12 px-2 py-0.5 text-magenta-light ring-1 ring-magenta/30" : "text-ink"
             )}
           >
             {formatPrice(selected.price)}

@@ -30,11 +30,11 @@ import { TELEGRAM_URL } from "@/lib/telegram";
 import { SITE, hero, whyChoose, howItWorks, whoBenefits, homeFaq, finalCta } from "@/lib/data/site";
 
 // Splits the (unmodified) hero headline on a couple of known phrases so they
-// can carry a selective accent color, without altering the source text.
+// can carry a selective gradient accent, without altering the source text.
 function renderAccentedHeadline(text: string) {
   const accents: Array<{ phrase: string; className: string }> = [
-    { phrase: "Cloud Accounts", className: "bg-gradient-to-r from-emerald to-teal bg-clip-text text-transparent" },
-    { phrase: "Azure & More", className: "text-gold" },
+    { phrase: "Cloud Accounts", className: "bg-gradient-to-r from-violet-lighter via-magenta-light to-blue-light bg-clip-text text-transparent" },
+    { phrase: "Azure & More", className: "bg-gradient-to-r from-blue-light to-cyan-light bg-clip-text text-transparent" },
   ];
   let remaining = text;
   const nodes: React.ReactNode[] = [];
@@ -79,29 +79,55 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
 
-      {/* Hero — warm ivory editorial base with soft sage/emerald/champagne
-          atmosphere. No dark background here by design. */}
-      <section className="relative overflow-hidden bg-ivory">
-        <div className="bg-grid-pattern absolute inset-0 opacity-60" aria-hidden />
+      {/* Hero — cinematic midnight canvas: violet/magenta glow left, dark
+          clean center, blue/cyan glow right, faint grid + light trails. */}
+      <section className="surface-void relative overflow-hidden">
+        <div className="bg-grid-pattern absolute inset-0 opacity-70" aria-hidden />
+
+        {/* Left violet/magenta atmosphere */}
         <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(700px circle at 10% 0%, rgba(15,143,112,0.1), transparent 60%), radial-gradient(650px circle at 92% 10%, rgba(28,165,140,0.09), transparent 55%), radial-gradient(600px circle at 50% 100%, rgba(199,164,90,0.12), transparent 60%)",
-          }}
+          className="animate-drift pointer-events-none absolute -left-32 top-0 h-[560px] w-[560px] rounded-full opacity-80 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(124,58,237,0.5), rgba(217,70,239,0.25) 55%, transparent 75%)" }}
           aria-hidden
         />
-        <div className="animate-float pointer-events-none absolute -right-24 top-16 hidden h-72 w-72 rounded-full bg-emerald/8 blur-3xl lg:block" aria-hidden />
-        <div className="animate-float-slow pointer-events-none absolute -left-24 bottom-0 hidden h-72 w-72 rounded-full bg-teal/8 blur-3xl lg:block" aria-hidden />
-        <div className="animate-glow pointer-events-none absolute left-1/2 top-1/3 hidden h-56 w-56 -translate-x-1/2 rounded-full bg-gold/10 blur-3xl lg:block" aria-hidden />
+        {/* Right blue/cyan atmosphere */}
+        <div
+          className="animate-drift-slow pointer-events-none absolute -right-32 top-10 h-[520px] w-[520px] rounded-full opacity-70 blur-[110px]"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.45), rgba(6,182,212,0.22) 55%, transparent 75%)" }}
+          aria-hidden
+        />
+        {/* Extremely subtle light behind the headline */}
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 opacity-50 blur-[90px]"
+          style={{ background: "radial-gradient(ellipse, rgba(139,92,246,0.16), transparent 70%)" }}
+          aria-hidden
+        />
+
+        {/* Faint luminous light-trail curves */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.35]" aria-hidden preserveAspectRatio="none" viewBox="0 0 1440 720">
+          <path d="M-100 560 C 300 460, 600 620, 1000 480 S 1500 380 1600 300" stroke="url(#trail-a)" strokeWidth="1.5" fill="none" />
+          <path d="M-100 180 C 250 260, 550 90, 900 160 S 1400 260 1600 200" stroke="url(#trail-b)" strokeWidth="1.5" fill="none" />
+          <defs>
+            <linearGradient id="trail-a" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0" />
+              <stop offset="45%" stopColor="#D946EF" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="trail-b" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0" />
+              <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#22D3EE" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
 
         <div className="container-page relative py-20 sm:py-28">
           <div className="mx-auto max-w-4xl animate-fade-up text-center">
-            <span className="section-eyebrow relative justify-center gap-2 rounded-full border border-gold/35 bg-white px-4 py-1.5 !text-gold shadow-[0_2px_10px_-4px_rgb(199_164_90_/_0.35)]">
-              <Sparkles className="h-3.5 w-3.5" /> {hero.eyebrow}
+            <span className="section-eyebrow relative justify-center gap-2 rounded-full border border-line bg-glass px-4 py-1.5 !text-ink-secondary shadow-[0_0_24px_-10px_rgb(124_58_237_/_0.5)] backdrop-blur-xl">
+              <Sparkles className="h-3.5 w-3.5 text-violet-light" /> {hero.eyebrow}
             </span>
-            <h1 className="mt-6 text-3xl font-extrabold leading-[1.2] tracking-tight text-ink sm:text-4xl lg:text-5xl">{renderAccentedHeadline(hero.h1)}</h1>
-            <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+            <h1 className="mt-6 text-3xl font-extrabold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-5xl">{renderAccentedHeadline(hero.h1)}</h1>
+            <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-violet-light/70 to-transparent" />
 
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link href="/cloud-accounts" className="btn-primary w-full shrink-0 sm:w-auto">
@@ -125,8 +151,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose BuyCloudStore — white trust section */}
-      <section className="surface-white py-20 sm:py-24">
+      {/* Why Choose BuyCloudStore */}
+      <section className="surface-deep py-20 sm:py-24">
         <div className="container-page">
           <SectionHeading eyebrow={`Why ${SITE.name}`} title={whyChoose.heading} />
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,7 +160,7 @@ export default function HomePage() {
               const Icon = whyChooseIcons[i % whyChooseIcons.length];
               return (
                 <div key={item.title} className="card-surface card-surface-hover group relative animate-fade-up overflow-hidden p-6" style={{ animationDelay: `${i * 60}ms` }}>
-                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald via-teal to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-violet via-magenta to-blue opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <div className="flex items-start justify-between">
                     <span className={`icon-tile ${iconTileVariant(i)} h-14 w-14 transition-transform duration-300 group-hover:scale-110`}>
                       <Icon className="h-6 w-6" />
@@ -150,9 +176,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Provider discovery — soft sage section */}
-      <section className="surface-sage py-20 sm:py-24">
-        <div className="container-page">
+      {/* Provider discovery */}
+      <section className="surface-elevated-bg relative overflow-hidden py-20 sm:py-24">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{ background: "radial-gradient(650px circle at 90% 0%, rgba(37,99,235,0.1), transparent 55%), radial-gradient(550px circle at 5% 100%, rgba(124,58,237,0.08), transparent 55%)" }}
+          aria-hidden
+        />
+        <div className="container-page relative">
           <SectionHeading
             eyebrow="Cloud Accounts"
             title="Buy Verified Cloud Accounts from Every Major Provider"
@@ -166,8 +197,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* How It Works — warm ivory section */}
-      <section className="surface-warm py-20 sm:py-24">
+      {/* How It Works */}
+      <section className="surface-void py-20 sm:py-24">
         <div className="container-page">
           <SectionHeading eyebrow="Process" title={howItWorks.heading} />
           <div className="relative mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -177,14 +208,14 @@ export default function HomePage() {
               return (
                 <div key={step.title} className="group relative flex flex-col items-center text-center">
                   <span className="relative z-10 inline-flex">
-                    <span className={`icon-tile ${iconTileVariant(index)} h-14 w-14 ring-8 ring-warm transition-transform duration-300 group-hover:scale-110`}>
+                    <span className={`icon-tile ${iconTileVariant(index)} h-14 w-14 ring-8 ring-void transition-transform duration-300 group-hover:scale-110`}>
                       <StepIcon className="h-6 w-6" />
                     </span>
-                    <span className="absolute -right-1.5 -top-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full border-2 border-warm bg-gold text-[10px] font-bold text-forest">
+                    <span className="absolute -right-1.5 -top-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full border-2 border-void bg-gradient-to-br from-magenta to-blue text-[10px] font-bold text-white">
                       {index + 1}
                     </span>
                   </span>
-                  <span className="mt-4 text-xs font-bold uppercase tracking-widest text-emerald">Step {index + 1}</span>
+                  <span className="mt-4 text-xs font-bold uppercase tracking-widest text-violet-light">Step {index + 1}</span>
                   <h3 className="mt-1.5 font-semibold text-ink">{step.title}</h3>
                   <p className="mt-1.5 max-w-xs text-sm text-ink-muted">{step.description}</p>
                 </div>
@@ -194,12 +225,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Who Benefits — the deep-green contrast section */}
-      <section className="surface-forest relative overflow-hidden py-20 sm:py-24">
-        <div className="bg-grid-pattern-dark absolute inset-0 opacity-40" aria-hidden />
+      {/* Who Benefits */}
+      <section className="surface-deep relative overflow-hidden py-20 sm:py-24">
+        <div className="bg-grid-pattern absolute inset-0 opacity-50" aria-hidden />
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ background: "radial-gradient(600px circle at 85% 15%, rgba(28,165,140,0.16), transparent 55%), radial-gradient(550px circle at 8% 95%, rgba(199,164,90,0.12), transparent 55%)" }}
+          style={{ background: "radial-gradient(600px circle at 85% 15%, rgba(217,70,239,0.14), transparent 55%), radial-gradient(550px circle at 8% 95%, rgba(6,182,212,0.12), transparent 55%)" }}
           aria-hidden
         />
         <div className="container-page relative">
@@ -209,7 +240,7 @@ export default function HomePage() {
               const Icon = whoBenefitsIcons[i % whoBenefitsIcons.length];
               return (
                 <div key={item.title} className="card-surface card-surface-hover group relative overflow-hidden p-6">
-                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal via-emerald to-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-magenta via-violet to-cyan opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   <span className={`icon-tile ${iconTileVariant(i)} transition-transform duration-300 group-hover:scale-110`}>
                     <Icon className="h-5 w-5" />
                   </span>
@@ -222,8 +253,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ preview — back to white/ivory */}
-      <section className="surface-white py-20 sm:py-24">
+      {/* FAQ preview */}
+      <section className="surface-void py-20 sm:py-24">
         <div className="container-page max-w-3xl">
           <div className="mx-auto max-w-2xl text-center">
             <span className="icon-tile icon-tile-a mx-auto h-12 w-12">
@@ -239,7 +270,7 @@ export default function HomePage() {
           </div>
           <p className="mt-6 text-center text-sm text-ink-muted">
             Have a different question?{" "}
-            <Link href="/faq" className="font-medium text-emerald hover:underline">
+            <Link href="/faq" className="font-medium text-violet-light hover:underline">
               See the full FAQ
             </Link>
             .

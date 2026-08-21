@@ -2,69 +2,71 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  /* BuyCloudStore v3 — premium EDITORIAL/LIGHT identity. The page is light
-     by default (warm ivory, white, soft sage) with a small number of
-     deliberate deep-green sections for contrast and rhythm. This is a
-     genuine inversion from the old dark-mode system, not a recolor of it.
+  /* BuyCloudStore v4 — premium FUTURISTIC/CINEMATIC dark identity. Deep
+     midnight navy/indigo base with a controlled violet → magenta → blue →
+     cyan accent system. No green, no gold — this is a full pivot from the
+     previous two palettes, not a recolor of either. Three background
+     depth layers (void/deep/elevated) create the "one continuous
+     environment" the brief asks for, and glass surfaces sit on top of
+     them with a consistent low-opacity blue-violet border. */
+  --color-void: #050816;
+  --color-deep: #080b18;
+  --color-elevated: #0c1022;
+  --color-glass: rgb(15 20 42 / 0.72);
+  --color-line: rgb(120 140 255 / 0.16);
 
-     --color-ink / --color-ink-muted / --color-ink-tertiary / --color-surface
-     / --color-elevated / --color-line are *scoped* tokens: their :root
-     values below are the light-section defaults, and .surface-deep /
-     .surface-forest (below, in @layer components) redefine them locally so
-     every component that already references these tokens (cards, borders,
-     badges, buttons) automatically renders correctly in a dark section
-     without per-component overrides. */
-  --color-ivory: #f4f1e8;
-  --color-warm: #fbfaf5;
-  --color-sage: #e9f0ea;
-  --color-white: #ffffff;
-  --color-deep: #0e2420;
-  --color-forest: #123a32;
-  --color-emerald: #0f8f70;
-  --color-teal: #1ca58c;
-  --color-gold: #c7a45a;
-  --color-gold-light: #e4cf96;
+  --color-violet: #7c3aed;
+  --color-violet-light: #8b5cf6;
+  --color-violet-lighter: #a855f7;
+  --color-magenta: #d946ef;
+  --color-magenta-light: #ec4899;
+  --color-blue: #2563eb;
+  --color-blue-light: #3b82f6;
+  --color-cyan: #06b6d4;
+  --color-cyan-light: #22d3ee;
 
-  --color-ink: #10201d;
-  --color-ink-h2: #123a32;
-  --color-ink-h3: #183d35;
-  --color-ink-muted: #53615d;
-  --color-ink-tertiary: #7a8581;
-  --color-surface: #ffffff;
-  --color-elevated: #fbfaf5;
-  --color-line: rgb(16 32 29 / 0.08);
+  --color-ink: #f8fafc;
+  --color-ink-secondary: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-ink-tertiary: #64748b;
+  --color-surface: rgb(15 20 42 / 0.72);
 
-  --color-success: #18c58f;
-  --color-warning: #c98a2e;
-  --color-error: #c9483f;
+  --color-success: #22c55e;
+  --color-warning: #eab308;
+  --color-error: #f43f5e;
 
-  --shadow-card: 0 1px 2px 0 rgb(16 32 29 / 0.04), 0 8px 20px -8px rgb(16 32 29 / 0.1);
-  --shadow-card-hover: 0 1px 2px 0 rgb(16 32 29 / 0.05), 0 20px 36px -14px rgb(16 32 29 / 0.16), 0 0 0 1px rgb(15 143 112 / 0.14);
-  --shadow-elevated: 0 30px 70px -24px rgb(16 32 29 / 0.28), 0 0 0 1px rgb(16 32 29 / 0.05);
-  --shadow-glow-emerald: 0 0 0 1px rgb(15 143 112 / 0.3), 0 10px 28px -8px rgb(15 143 112 / 0.35);
-  --shadow-glow-teal: 0 0 0 1px rgb(28 165 140 / 0.25), 0 8px 22px -8px rgb(28 165 140 / 0.3);
-  --shadow-glow-gold: 0 0 0 1px rgb(199 164 90 / 0.3), 0 8px 20px -8px rgb(199 164 90 / 0.3);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --shadow-card-hover: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 26px 50px -18px rgb(0 0 0 / 0.8),
+    0 0 0 1px rgb(124 58 237 / 0.28), 0 0 32px -8px rgb(124 58 237 / 0.35);
+  --shadow-elevated: 0 40px 90px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(120 140 255 / 0.14) inset;
+  --shadow-glow-violet: 0 0 0 1px rgb(124 58 237 / 0.4), 0 10px 32px -6px rgb(124 58 237 / 0.5);
+  --shadow-glow-blue: 0 0 0 1px rgb(59 130 246 / 0.3), 0 8px 24px -6px rgb(59 130 246 / 0.35);
+  --shadow-glow-cyan: 0 0 0 1px rgb(34 211 238 / 0.28), 0 8px 22px -6px rgb(34 211 238 / 0.3);
 }
 
 @theme inline {
-  --color-ivory: var(--color-ivory);
-  --color-warm: var(--color-warm);
-  --color-sage: var(--color-sage);
-  --color-white: var(--color-white);
+  --color-void: var(--color-void);
   --color-deep: var(--color-deep);
-  --color-forest: var(--color-forest);
-  --color-emerald: var(--color-emerald);
-  --color-teal: var(--color-teal);
-  --color-gold: var(--color-gold);
-  --color-gold-light: var(--color-gold-light);
+  --color-elevated: var(--color-elevated);
+  --color-glass: var(--color-glass);
+  --color-line: var(--color-line);
+
+  --color-violet: var(--color-violet);
+  --color-violet-light: var(--color-violet-light);
+  --color-violet-lighter: var(--color-violet-lighter);
+  --color-magenta: var(--color-magenta);
+  --color-magenta-light: var(--color-magenta-light);
+  --color-blue: var(--color-blue);
+  --color-blue-light: var(--color-blue-light);
+  --color-cyan: var(--color-cyan);
+  --color-cyan-light: var(--color-cyan-light);
+
   --color-ink: var(--color-ink);
-  --color-ink-h2: var(--color-ink-h2);
-  --color-ink-h3: var(--color-ink-h3);
+  --color-ink-secondary: var(--color-ink-secondary);
   --color-ink-muted: var(--color-ink-muted);
   --color-ink-tertiary: var(--color-ink-tertiary);
   --color-surface: var(--color-surface);
-  --color-elevated: var(--color-elevated);
-  --color-line: var(--color-line);
+
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-error: var(--color-error);
@@ -75,9 +77,9 @@
 
   --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fade-in 0.5s ease-out both;
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-float-slow: float 12s ease-in-out infinite;
-  --animate-glow: glow-pulse 4s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-drift-slow: drift 30s ease-in-out infinite reverse;
+  --animate-glow: glow-pulse 5s ease-in-out infinite;
 
   @keyframes fade-up {
     from {
@@ -99,20 +101,22 @@
     }
   }
 
-  @keyframes float {
+  /* Extremely slow atmospheric drift for hero lighting — never a "float",
+     always closer to weather moving across a sky. */
+  @keyframes drift {
     0%,
     100% {
-      transform: translateY(0) translateX(0);
+      transform: translate(0, 0) scale(1);
     }
     50% {
-      transform: translateY(-14px) translateX(6px);
+      transform: translate(3%, -2%) scale(1.05);
     }
   }
 
   @keyframes glow-pulse {
     0%,
     100% {
-      opacity: 0.45;
+      opacity: 0.5;
     }
     50% {
       opacity: 0.9;
@@ -121,47 +125,23 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--color-ivory);
+  background: var(--color-void);
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-h1 {
-  font-family: var(--font-heading), var(--font-sans), sans-serif;
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
-}
-
-h2 {
-  font-family: var(--font-heading), var(--font-sans), sans-serif;
-  letter-spacing: -0.01em;
-  color: var(--color-ink-h2);
-}
-
+h1,
+h2,
 h3,
 h4,
 h5,
 h6 {
   font-family: var(--font-heading), var(--font-sans), sans-serif;
-  letter-spacing: -0.01em;
-  color: var(--color-ink-h3);
-}
-
-/* Inside a dark section, headings must read as ivory, not deep-green —
-   .surface-deep/.surface-forest override --color-ink*, this makes h1–h6
-   actually follow that override instead of the fixed light-mode tokens. */
-.surface-deep h1,
-.surface-deep h2,
-.surface-deep h3,
-.surface-deep h4,
-.surface-forest h1,
-.surface-forest h2,
-.surface-forest h3,
-.surface-forest h4 {
+  letter-spacing: -0.015em;
   color: var(--color-ink);
 }
 
@@ -177,8 +157,8 @@ h6 {
 }
 
 ::selection {
-  background: var(--color-emerald);
-  color: var(--color-white);
+  background: var(--color-violet);
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
@@ -189,11 +169,11 @@ h6 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgb(16 32 29 / 0.18);
+  background: rgb(120 140 255 / 0.2);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(16 32 29 / 0.28);
+  background: rgb(120 140 255 / 0.32);
 }
 
 @layer components {
@@ -201,134 +181,109 @@ h6 {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  /* Dark contrast sections — scoped token overrides so every existing
-     component (cards, borders, badges, buttons, headings, muted text)
-     automatically re-themes for a dark-green background. Two tones for
-     rhythm/variety: .surface-deep is the darkest (footer, CTA), .surface-forest
-     a touch lighter/richer (mid-page benefit section). */
-  .surface-deep,
-  .surface-forest {
-    --color-ink: var(--color-ivory);
-    --color-ink-muted: rgb(244 241 232 / 0.74);
-    --color-ink-tertiary: rgb(244 241 232 / 0.52);
-    --color-surface: rgb(255 255 255 / 0.05);
-    --color-elevated: rgb(255 255 255 / 0.08);
-    --color-line: rgb(244 241 232 / 0.14);
-    color: var(--color-ink);
+  /* Depth layers — rotate these across sections instead of one flat
+     background, so the page reads as one continuous lit environment. */
+  .surface-void {
+    background-color: var(--color-void);
   }
 
   .surface-deep {
     background-color: var(--color-deep);
   }
 
-  .surface-forest {
-    background-color: var(--color-forest);
+  .surface-elevated-bg {
+    background-color: var(--color-elevated);
   }
 
-  .surface-white {
-    background-color: var(--color-white);
-  }
-
-  .surface-sage {
-    background-color: var(--color-sage);
-  }
-
-  .surface-ivory {
-    background-color: var(--color-ivory);
-  }
-
-  .surface-warm {
-    background-color: var(--color-warm);
-  }
-
-  /* Default card: adapts automatically via the scoped tokens above — a
-     real white card with a soft warm shadow on light sections, a subtle
-     glass card on dark sections. */
+  /* Dark glass card — the default card treatment everywhere. */
   .card-surface {
-    @apply relative rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] transition-all duration-300;
+    @apply relative rounded-2xl border border-line bg-glass shadow-[var(--shadow-card)] backdrop-blur-xl transition-all duration-300;
   }
 
   .card-surface-hover {
-    @apply hover:-translate-y-1 hover:border-emerald/30 hover:shadow-[var(--shadow-card-hover)];
+    @apply hover:-translate-y-1.5 hover:border-violet/40 hover:shadow-[var(--shadow-card-hover)];
   }
 
+  /* Gradient-border card for hero-level / featured surfaces. */
   .card-premium {
     @apply relative rounded-[20px] p-[1px] transition-all duration-300;
-    background: linear-gradient(135deg, rgb(15 143 112 / 0.45), rgb(28 165 140 / 0.3) 55%, rgb(199 164 90 / 0.55));
+    background: linear-gradient(135deg, rgb(124 58 237 / 0.55), rgb(217 70 239 / 0.3) 45%, rgb(59 130 246 / 0.5));
   }
 
   .card-premium-inner {
     @apply relative h-full rounded-[19px] bg-elevated backdrop-blur-xl;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald to-teal bg-[length:160%_100%] bg-[position:0%_0%] px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-glow-emerald)] transition-all duration-200 hover:bg-[position:100%_0%] hover:shadow-[0_0_0_1px_rgb(15_143_112_/_0.4),0_14px_32px_-8px_rgb(15_143_112_/_0.45)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:opacity-50 disabled:pointer-events-none;
+  .glass {
+    @apply border border-line bg-glass backdrop-blur-xl;
   }
 
-  /* Light-surface secondary CTA — warm ivory/white with an emerald border
-     and dark-green text, matching the "hero CTA" spec exactly. Used in
-     light sections; dark sections use the explicit on-dark overrides at
-     each call site (transparent + ivory text + emerald border). */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[var(--shadow-glow-violet)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_0_0_1px_rgb(124_58_237_/_0.5),0_0_36px_-6px_rgb(124_58_237_/_0.55)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet disabled:opacity-50 disabled:pointer-events-none;
+    background: linear-gradient(90deg, #7c3aed 0%, #c026d3 55%, #2563eb 100%);
+    background-size: 160% 100%;
+    background-position: 0% 0%;
+  }
+
+  .btn-primary:hover {
+    background-position: 100% 0%;
+  }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-emerald/30 bg-warm px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_1px_2px_rgb(16_32_29_/_0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald/55 hover:bg-white active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-glass px-5 py-2.5 text-sm font-semibold text-ink backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-violet/45 hover:shadow-[0_8px_24px_-8px_rgb(124_58_237_/_0.35)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-ink/[0.05] hover:text-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink;
   }
 
-  /* Rare — reserved for deliberately premium moments only. */
+  /* Rare — reserved for a deliberately premium moment (kept from the
+     button-system spec even though this palette has no gold; here it
+     leans on the cyan highlight instead). */
   .btn-premium {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold/45 bg-transparent px-5 py-2.5 text-sm font-semibold text-gold backdrop-blur-xl transition-all duration-200 hover:border-gold/70 hover:shadow-[var(--shadow-glow-gold)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cyan/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-cyan-light backdrop-blur-xl transition-all duration-200 hover:border-cyan/70 hover:shadow-[var(--shadow-glow-cyan)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald;
+    @apply inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-violet-light;
   }
 
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
   }
 
-  /* Gradient icon tiles — cycle a–d, all within the brand palette. White
-     glyphs read cleanly against every stop (emerald/teal are mid-toned,
-     gold is used only as a soft third stop in -d, never dominant). */
+  /* Gradient icon tiles — cycle a–d, each a different two/three-color
+     combination from the same accent family so nothing repeats but
+     nothing feels random either. */
   .icon-tile {
-    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_22px_-8px_rgb(15_143_112_/_0.35)] ring-1 ring-white/15 transition-transform duration-300;
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-[0_10px_24px_-8px_rgb(124_58_237_/_0.4)] ring-1 ring-white/10 transition-transform duration-300;
   }
 
   .icon-tile-a {
-    @apply bg-gradient-to-br from-emerald to-forest;
+    @apply bg-gradient-to-br from-violet to-blue;
   }
 
   .icon-tile-b {
-    @apply bg-gradient-to-br from-teal to-emerald;
+    @apply bg-gradient-to-br from-blue to-cyan;
   }
 
   .icon-tile-c {
-    @apply bg-gradient-to-br from-forest to-deep;
+    @apply bg-gradient-to-br from-magenta to-violet;
   }
 
   .icon-tile-d {
-    @apply bg-gradient-to-br from-emerald via-teal to-gold;
+    @apply bg-gradient-to-br from-violet via-magenta to-blue;
   }
 
   .bg-grid-pattern {
     background-image:
-      linear-gradient(to right, rgb(16 32 29 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(16 32 29 / 0.05) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
-
-  .bg-grid-pattern-dark {
-    background-image:
-      linear-gradient(to right, rgb(244 241 232 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(244 241 232 / 0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
+      linear-gradient(to right, rgb(148 163 184 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(148 163 184 / 0.06) 1px, transparent 1px);
+    background-size: 46px 46px;
   }
 
   .text-gradient-premium {
-    @apply bg-gradient-to-r from-emerald via-teal to-forest bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-white via-violet-lighter to-blue-light bg-clip-text text-transparent;
   }
 
   .section-divider {
@@ -348,26 +303,26 @@ h6 {
   }
 
   .badge-info {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-teal/12 text-teal ring-1 ring-teal/25;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-blue/15 text-blue-light ring-1 ring-blue/30;
   }
 
   .badge-neutral {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-ink/[0.05] text-ink-muted ring-1 ring-ink/10;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-white/[0.06] text-ink-muted ring-1 ring-white/10;
   }
 
   .badge-rare {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-gold/15 text-gold ring-1 ring-gold/35;
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-magenta/15 text-magenta-light ring-1 ring-magenta/35;
   }
 
   .alert-danger {
-    @apply rounded-lg border border-error/25 bg-error/8 px-4 py-3 text-sm text-error;
+    @apply rounded-lg border border-error/25 bg-error/10 px-4 py-3 text-sm text-error;
   }
 
   .alert-warning {
-    @apply rounded-lg border border-warning/25 bg-warning/8 px-3 py-2 text-sm text-warning;
+    @apply rounded-lg border border-warning/25 bg-warning/10 px-3 py-2 text-sm text-warning;
   }
 
   .alert-success {
-    @apply rounded-lg border border-success/25 bg-success/8 px-3 py-2 text-sm text-success;
+    @apply rounded-lg border border-success/25 bg-success/10 px-3 py-2 text-sm text-success;
   }
 }

@@ -21,10 +21,10 @@ export function ProviderCard({ provider, index = 0 }: { provider: Provider; inde
         </span>
       </div>
       <div>
-        <h3 className="font-semibold text-ink transition-colors group-hover:text-emerald">{provider.name}</h3>
+        <h3 className="font-semibold text-ink transition-colors group-hover:text-violet-light">{provider.name}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{provider.tagline}</p>
       </div>
-      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-emerald">
+      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-violet-light">
         View Products <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </span>
     </Link>

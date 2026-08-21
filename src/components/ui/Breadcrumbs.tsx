@@ -26,7 +26,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           <li key={item.label} className="flex items-center gap-1.5">
             {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />}
             {item.href ? (
-              <Link href={item.href} className="hover:text-emerald transition-colors">
+              <Link href={item.href} className="hover:text-violet-light transition-colors">
                 {item.label}
               </Link>
             ) : (
