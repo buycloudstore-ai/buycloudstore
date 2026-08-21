@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { Cloud, MessageCircle, Mail } from "lucide-react";
+import { SITE, footerMenu } from "@/lib/data/site";
+import { providers } from "@/lib/data/providers";
+import { TELEGRAM_URL, TELEGRAM_HANDLE, SUPPORT_EMAIL } from "@/lib/telegram";
+
+const navLabels: Record<string, string> = {
+  aws: "AWS",
+  "google-cloud": "Google Cloud",
+  azure: "Azure",
+  digitalocean: "DigitalOcean",
+  linode: "Linode",
+  hetzner: "Hetzner",
+};
+
+function FooterColumn({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div>
+      <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">{title}</h3>
+      <ul className="mt-4 flex flex-col gap-2.5">
+        {links.map((link) => (
+          <li key={link.label + link.href}>
+            <Link href={link.href} className="text-sm text-ink-muted transition-colors hover:text-emerald-300">
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  const year = new Date().getFullYear();
+  const cloudAccountsLinks = providers.map((p) => ({ label: navLabels[p.slug] ?? p.name, href: p.route }));
+
+  return (
+    <footer className="section-mesh-deep relative mt-24 overflow-hidden border-t border-white/10">
+      <div className="container-page relative py-16">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-2">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald to-forest text-white shadow-sm">
+                <Cloud className="h-5 w-5" />
+              </span>
+              <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
+              Your trusted destination to buy 100% verified, ready-to-use cloud accounts for AWS, Google Cloud, Azure, DigitalOcean, Linode, and Hetzner — with instant delivery and 24/7 support.
+            </p>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5 inline-flex">
+              <MessageCircle className="h-4 w-4" /> Chat on Telegram
+            </a>
+          </div>
+
+          <FooterColumn title="Main Pages" links={footerMenu.mainPages} />
+          <FooterColumn title="Cloud Accounts" links={cloudAccountsLinks} />
+          <FooterColumn title="Quick Links" links={footerMenu.quickLinks} />
+
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">Support</h3>
+            <ul className="mt-4 flex flex-col gap-2.5 text-sm text-ink-muted">
+              <li>
+                <Link href="/contact" className="transition-colors hover:text-emerald-300">
+                  Contact Us
+                </Link>
+              </li>
+              <li className="flex items-center gap-2">
+                <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-emerald-300">
+                  {TELEGRAM_HANDLE}
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="break-all transition-colors hover:text-emerald-300">
+                  {SUPPORT_EMAIL}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-ink-muted/80 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {year} {SITE.name}. All rights reserved.
+          </p>
+          <p>No on-site payments are processed — every order is confirmed directly with our team on Telegram.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

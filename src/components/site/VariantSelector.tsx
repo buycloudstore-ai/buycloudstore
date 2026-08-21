@@ -1,0 +1,74 @@
+"use client";
+
+import { useState } from "react";
+import { Check } from "lucide-react";
+import { cn, formatPrice } from "@/lib/utils";
+import type { Provider, Variant } from "@/lib/types";
+import { AddToCartButton } from "@/components/site/AddToCartButton";
+import { BuyNowButton } from "@/components/site/BuyNowButton";
+
+export function VariantSelector({ provider }: { provider: Provider }) {
+  const firstGroup = provider.variantGroups[0];
+  const [selected, setSelected] = useState<Variant | undefined>(firstGroup?.variants[0]);
+
+  if (!selected) return null;
+
+  return (
+    <div className="flex flex-col gap-5">
+      {provider.variantGroups.map((group) => (
+        <div key={group.label}>
+          <h3 className="text-xs font-semibold uppercase tracking-widest text-ink-muted">{group.label}</h3>
+          <div className="mt-2.5 flex flex-col gap-2" role="radiogroup" aria-label={group.label}>
+            {group.variants.map((variant) => {
+              const isSelected = variant.id === selected.id;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => setSelected(variant)}
+                  className={cn(
+                    "flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-200",
+                    isSelected
+                      ? "border-emerald/60 bg-emerald/10 shadow-[0_0_0_1px_rgb(16_185_129_/_0.3)]"
+                      : "border-line bg-white/[0.02] hover:border-emerald/30 hover:bg-white/[0.04]"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={cn(
+                        "flex h-5 w-5 shrink-0 items-center justify-center rounded-full border",
+                        isSelected ? "border-emerald bg-emerald text-white" : "border-line text-transparent"
+                      )}
+                    >
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span className="text-sm font-medium text-ink">{variant.label}</span>
+                  </span>
+                  <span className="shrink-0 text-sm font-bold text-ink">{formatPrice(variant.price)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+
+      <div className="mt-1 rounded-xl border border-line bg-white/[0.02] p-4">
+        <p className="text-sm leading-relaxed text-ink-muted">{selected.description}</p>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        <div className="flex items-baseline justify-between">
+          <span className="text-sm font-medium text-ink-muted">Price</span>
+          <span className="text-2xl font-bold text-ink">{formatPrice(selected.price)}</span>
+        </div>
+        <AddToCartButton
+          item={{ providerSlug: provider.slug, providerName: provider.name, variantId: selected.id, variantLabel: selected.label, price: selected.price }}
+          size="lg"
+        />
+        <BuyNowButton size="lg" />
+      </div>
+    </div>
+  );
+}
