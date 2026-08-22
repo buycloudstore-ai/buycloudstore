@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Cloud, Menu, MessageCircle, Search, X } from "lucide-react";
+import { Menu, MessageCircle, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TELEGRAM_URL } from "@/lib/telegram";
 import { SITE } from "@/lib/data/site";
@@ -62,11 +63,15 @@ export function Header() {
     >
       {/* Level 1 — brand, search, Telegram, cart */}
       <div className="container-page flex h-16 items-center gap-2 sm:gap-4 lg:gap-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)] sm:h-9 sm:w-9">
-            <Cloud className="h-4 w-4 sm:h-5 sm:w-5" />
-          </span>
-          <span className="text-base font-bold tracking-tight text-ink sm:text-lg">{SITE.name}</span>
+        <Link href="/" className="flex shrink-0 items-center" aria-label={SITE.name}>
+          <Image
+            src="/logo/buycloudstore-logo.png"
+            alt={SITE.name}
+            width={2022}
+            height={778}
+            priority
+            className="h-8 w-auto mix-blend-lighten sm:h-9"
+          />
         </Link>
 
         <div className="hidden flex-1 justify-center md:flex">

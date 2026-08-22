@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Cloud, MessageCircle, Mail } from "lucide-react";
+import Image from "next/image";
+import { MessageCircle, Mail } from "lucide-react";
 import { SITE, footerMenu } from "@/lib/data/site";
 import { providers } from "@/lib/data/providers";
 import { TELEGRAM_URL, TELEGRAM_HANDLE, SUPPORT_EMAIL } from "@/lib/telegram";
@@ -48,11 +49,8 @@ export function Footer() {
       <div className="container-page relative py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)]">
-                <Cloud className="h-5 w-5" />
-              </span>
-              <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
+            <Link href="/" className="flex items-center" aria-label={SITE.name}>
+              <Image src="/logo/buycloudstore-logo.png" alt={SITE.name} width={2022} height={778} className="h-9 w-auto mix-blend-lighten sm:h-10" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
               Your trusted destination to buy 100% verified, ready-to-use cloud accounts for AWS, Google Cloud, Azure, DigitalOcean, Linode, and Hetzner — with instant delivery and 24/7 support.
