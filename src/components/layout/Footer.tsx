@@ -50,19 +50,32 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center" aria-label={SITE.name}>
-              {/* The source PNG has ~23-25% empty near-black padding baked in
-                  above/below the actual glyph (same asset used in the header).
-                  Sizing the <Image> directly scales that dead space too, so
-                  this wrapper crops it out via overflow-hidden + an
-                  offset/oversized image — same unmodified file, just a
-                  tighter viewport onto the real logo content. */}
-              <div className="relative h-[60px] w-[254px] overflow-hidden sm:h-[66px] sm:w-[280px]">
+              {/* The source PNG has ~23% empty near-black padding baked in
+                  above/below the actual glyph (same asset used in the
+                  header). A prior fix tried to remove that padding with a
+                  manually offset, oversized <Image> inside an
+                  overflow-hidden box (height/width props + w-auto +
+                  negative top/left). That relied on the browser
+                  auto-computing the image's rendered width from its
+                  intrinsic ratio — but Tailwind's Preflight `img { max-width:
+                  100% }` reset clamped the rendered width to the wrapper
+                  instead, desyncing the actual pixels from the hand-tuned
+                  crop offsets and hiding the logo entirely in some
+                  conditions. Fixed with the standard, robust pattern for
+                  this: `fill` + `object-fit: cover`, which sizes the image
+                  via inline width/height:100% (immune to the Preflight
+                  reset) and lets the browser's own crop-to-fill logic do
+                  the centering — no manual offsets. The box's aspect ratio
+                  is intentionally a bit shy of the logo's true content
+                  aspect ratio, so cover only crops into the dead padding,
+                  never into the cloud icon or wordmark. */}
+              <div className="relative h-16 w-[250px] sm:h-[72px] sm:w-[280px]">
                 <Image
                   src="/logo/buycloudstore-logo.png"
                   alt={SITE.name}
-                  width={2022}
-                  height={778}
-                  className="absolute -left-[15px] -top-[25px] h-[110px] w-auto mix-blend-lighten sm:-left-[17px] sm:-top-[28px] sm:h-[121px]"
+                  fill
+                  sizes="(min-width: 640px) 280px, 250px"
+                  className="object-cover object-center mix-blend-lighten"
                 />
               </div>
             </Link>
