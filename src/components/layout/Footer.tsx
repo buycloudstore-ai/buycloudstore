@@ -50,7 +50,21 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:grid-cols-6">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
             <Link href="/" className="flex items-center" aria-label={SITE.name}>
-              <Image src="/logo/buycloudstore-logo.png" alt={SITE.name} width={2022} height={778} className="h-9 w-auto mix-blend-lighten sm:h-10" />
+              {/* The source PNG has ~23-25% empty near-black padding baked in
+                  above/below the actual glyph (same asset used in the header).
+                  Sizing the <Image> directly scales that dead space too, so
+                  this wrapper crops it out via overflow-hidden + an
+                  offset/oversized image — same unmodified file, just a
+                  tighter viewport onto the real logo content. */}
+              <div className="relative h-[60px] w-[254px] overflow-hidden sm:h-[66px] sm:w-[280px]">
+                <Image
+                  src="/logo/buycloudstore-logo.png"
+                  alt={SITE.name}
+                  width={2022}
+                  height={778}
+                  className="absolute -left-[15px] -top-[25px] h-[110px] w-auto mix-blend-lighten sm:-left-[17px] sm:-top-[28px] sm:h-[121px]"
+                />
+              </div>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">
               Your trusted destination to buy 100% verified, ready-to-use cloud accounts for AWS, Google Cloud, Azure, DigitalOcean, Linode, and Hetzner — with instant delivery and 24/7 support.
