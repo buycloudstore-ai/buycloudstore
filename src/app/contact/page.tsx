@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle, HelpCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { iconTileVariant } from "@/components/ui/IconTile";
 import { TELEGRAM_URL, TELEGRAM_HANDLE, SUPPORT_EMAIL } from "@/lib/telegram";
 import { contact } from "@/lib/data/site";
 
@@ -22,21 +23,21 @@ export default function ContactPage() {
 
       <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="card-surface card-surface-hover flex items-center gap-4 p-6">
-          <span className="icon-tile icon-tile-a h-11 w-11">
+          <span className="icon-tile icon-tile-a h-11 w-11 shrink-0">
             <MessageCircle className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Telegram</p>
-            <p className="mt-0.5 font-semibold text-ink">{TELEGRAM_HANDLE}</p>
+            <p className="mt-0.5 break-words font-semibold text-ink">{TELEGRAM_HANDLE}</p>
           </div>
         </a>
         <a href={`mailto:${SUPPORT_EMAIL}`} className="card-surface card-surface-hover flex items-center gap-4 p-6">
-          <span className="icon-tile icon-tile-b h-11 w-11">
+          <span className="icon-tile icon-tile-b h-11 w-11 shrink-0">
             <Mail className="h-5 w-5" />
           </span>
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">Business Email</p>
-            <p className="mt-0.5 font-semibold text-ink">{SUPPORT_EMAIL}</p>
+            <p className="mt-0.5 break-all font-semibold text-ink">{SUPPORT_EMAIL}</p>
           </div>
         </a>
       </div>
@@ -46,7 +47,7 @@ export default function ContactPage() {
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {contact.reasons.map((reason, i) => (
             <div key={reason.need} className="card-surface flex gap-3 p-5">
-              <span className={`icon-tile icon-tile-${"abcd"[i % 4]} h-10 w-10 shrink-0`}>
+              <span className={`icon-tile ${iconTileVariant(i)} h-10 w-10 shrink-0`}>
                 <HelpCircle className="h-4 w-4" />
               </span>
               <div>

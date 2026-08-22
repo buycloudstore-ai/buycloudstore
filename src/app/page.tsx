@@ -130,8 +130,8 @@ export default function HomePage() {
             <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-violet-light/70 to-transparent" />
 
             <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/cloud-accounts" className="btn-primary w-full shrink-0 sm:w-auto">
-                Browse All Providers <ArrowRight className="h-4 w-4" />
+              <Link href="/cloud-accounts" className="btn-primary group w-full shrink-0 sm:w-auto">
+                Browse All Providers <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary w-full shrink-0 sm:w-auto">
                 <MessageCircle className="h-4 w-4" /> Chat on Telegram

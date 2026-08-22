@@ -44,8 +44,8 @@ export function CTASection({
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 <MessageCircle className="h-4 w-4" /> Chat on Telegram
               </a>
-              <Link href={secondaryHref} className="btn-secondary hover:!border-cyan/50 hover:!text-cyan-light">
-                {secondaryLabel} <ArrowRight className="h-4 w-4" />
+              <Link href={secondaryHref} className="btn-secondary group hover:!border-cyan/50 hover:!text-cyan-light">
+                {secondaryLabel} <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
             {tagline && <p className="relative max-w-2xl text-sm text-ink-tertiary">{tagline}</p>}

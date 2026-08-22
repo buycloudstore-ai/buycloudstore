@@ -61,27 +61,27 @@ export function Header() {
       )}
     >
       {/* Level 1 — brand, search, Telegram, cart */}
-      <div className="container-page flex h-16 items-center gap-4 lg:gap-8">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)]">
-            <Cloud className="h-5 w-5" />
+      <div className="container-page flex h-16 items-center gap-2 sm:gap-4 lg:gap-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet to-blue text-white shadow-[var(--shadow-glow-violet)] sm:h-9 sm:w-9">
+            <Cloud className="h-4 w-4 sm:h-5 sm:w-5" />
           </span>
-          <span className="text-lg font-bold tracking-tight text-ink">{SITE.name}</span>
+          <span className="text-base font-bold tracking-tight text-ink sm:text-lg">{SITE.name}</span>
         </Link>
 
         <div className="hidden flex-1 justify-center md:flex">
           <SearchBox className="max-w-md" />
         </div>
 
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center gap-0 sm:gap-1.5">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink md:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:h-10 sm:w-10 md:hidden"
             aria-label="Search"
             aria-expanded={mobileSearchOpen}
           >
-            <Search className="h-5 w-5" />
+            <Search className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
           </button>
           <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="btn-primary hidden sm:inline-flex">
             <MessageCircle className="h-4 w-4" /> Telegram
@@ -91,19 +91,19 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on Telegram"
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:hidden"
           >
-            <MessageCircle className="h-5 w-5" />
+            <MessageCircle className="h-[18px] w-[18px]" />
           </a>
           <CartButton />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink lg:hidden"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:h-10 sm:w-10 lg:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-[18px] w-[18px] sm:h-5 sm:w-5" /> : <Menu className="h-[18px] w-[18px] sm:h-5 sm:w-5" />}
           </button>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import type { Provider } from "@/lib/types";
 import { providers } from "@/lib/data/providers";
 import { getProviderIcon } from "@/lib/provider-icons";
-import { IconTile } from "@/components/ui/IconTile";
+import { IconTile, iconTileVariant } from "@/components/ui/IconTile";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VariantSelector } from "@/components/site/VariantSelector";
@@ -137,7 +137,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {provider.whyChoose.map((item, i) => (
               <div key={item.title} className="card-surface card-surface-hover p-6">
-                <span className={`icon-tile icon-tile-${"abcd"[i % 4]} h-11 w-11 text-sm font-bold`}>{i + 1}</span>
+                <span className={`icon-tile ${iconTileVariant(i)} h-11 w-11 text-sm font-bold`}>{i + 1}</span>
                 <h3 className="mt-4 font-semibold text-ink">{item.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">{item.description}</p>
               </div>

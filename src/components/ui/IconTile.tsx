@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const variants = ["icon-tile-a", "icon-tile-b", "icon-tile-c", "icon-tile-d"] as const;
+const variants = ["icon-tile-a", "icon-tile-b", "icon-tile-c", "icon-tile-d", "icon-tile-e"] as const;
 
 export function iconTileVariant(index: number) {
   return variants[index % variants.length];
