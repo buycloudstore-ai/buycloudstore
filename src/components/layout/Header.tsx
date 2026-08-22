@@ -70,7 +70,7 @@ export function Header() {
             width={2022}
             height={778}
             priority
-            className="h-14 w-auto mix-blend-lighten min-[360px]:h-[72px] sm:h-[84px]"
+            className="h-14 w-auto mix-blend-lighten min-[360px]:h-[72px] sm:h-[92px]"
           />
         </Link>
 
