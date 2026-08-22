@@ -76,7 +76,7 @@ export function ProviderPageTemplate({ provider }: { provider: Provider }) {
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">{provider.intro}</p>
             </div>
 
-            <div className="card-premium lg:sticky lg:top-24">
+            <div className="card-premium lg:sticky lg:top-36">
               <div className="card-premium-inner p-6 shadow-[var(--shadow-elevated)] sm:p-7">
                 <VariantSelector provider={provider} />
               </div>

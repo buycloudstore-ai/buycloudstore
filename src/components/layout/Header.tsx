@@ -62,7 +62,7 @@ export function Header() {
       )}
     >
       {/* Level 1 — brand, search, Telegram, cart */}
-      <div className="container-page flex h-16 items-center gap-2 sm:gap-4 lg:gap-8">
+      <div className="container-page flex h-24 items-center gap-2 sm:gap-4 lg:gap-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label={SITE.name}>
           <Image
             src="/logo/buycloudstore-logo.png"
@@ -70,7 +70,7 @@ export function Header() {
             width={2022}
             height={778}
             priority
-            className="h-12 w-auto mix-blend-lighten sm:h-14"
+            className="h-14 w-auto mix-blend-lighten min-[360px]:h-[72px] sm:h-[84px]"
           />
         </Link>
 

@@ -94,7 +94,7 @@ export default function CartPage() {
             </button>
           </div>
 
-          <div className="card-premium h-fit lg:sticky lg:top-24">
+          <div className="card-premium h-fit lg:sticky lg:top-36">
             <div className="card-premium-inner flex flex-col gap-5 p-6">
               <h2 className="text-lg font-semibold text-ink">Order Summary</h2>
               <div className="flex items-center justify-between border-t border-line pt-4 text-base">
