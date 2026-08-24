@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { providers } from "@/lib/data/providers";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.buycloudstore.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://buycloudstore.com";
 
 const staticRoutes = ["", "/cloud-accounts", "/about", "/contact", "/faq", "/refund-policy", "/privacy-policy", "/terms-of-service"];
 

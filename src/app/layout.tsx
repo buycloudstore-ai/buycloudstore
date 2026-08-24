@@ -16,7 +16,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.buycloudstore.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://buycloudstore.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   },
   description:
     "BuyCloudStore is your trusted destination to buy 100% verified, ready-to-use cloud accounts for AWS, Google Cloud, Azure, DigitalOcean, Linode, and Hetzner — with instant delivery and 24/7 support.",
+  verification: {
+    google: "4kuG3CBYvq99nHOfBGXmOsV5A4QlOU_1nZsnkqYJ5Bk",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
