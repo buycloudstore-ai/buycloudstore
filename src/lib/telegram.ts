@@ -5,6 +5,6 @@
  * everywhere. Sourced verbatim from the supplied content (Contact Us /
  * Refund Policy sections).
  */
-export const TELEGRAM_URL = "https://t.me/BuyCloudStore";
+export const TELEGRAM_URL = "https://t.me/Buycloudstoreteam";
 export const TELEGRAM_HANDLE = "@BuyCloudStore";
 export const SUPPORT_EMAIL = "support@buycloudstore.com";

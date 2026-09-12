@@ -255,6 +255,6 @@ export const footerMenu = {
   ],
   support: [
     { label: "Contact Us", href: "/contact" },
-    { label: "Telegram", href: "https://t.me/BuyCloudStore" },
+    { label: "Telegram", href: "https://t.me/Buycloudstoreteam" },
   ],
 };
